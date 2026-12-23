@@ -226,6 +226,8 @@ export const reportApi = {
 export const sensorApi = {
   list: (token?: string) => apiFetch<SensorReading[]>("/sensors", { token }),
   ingest: (token: string, payload: Record<string, unknown>) => apiFetch<SensorReading>("/sensors", { method: "POST", token, body: JSON.stringify(payload) }),
+  ingestBatch: (token: string, readings: Record<string, unknown>[]) =>
+    apiFetch<SensorReading[]>("/sensors/batch", { method: "POST", token, body: JSON.stringify({ readings }) }),
 }
 
 export const coachApi = {
