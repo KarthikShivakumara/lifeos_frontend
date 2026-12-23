@@ -49,10 +49,11 @@ public class PermissionsRationaleActivity extends AppCompatActivity {
         layout.addView(permissionsHeading);
 
         String[] permsInfo = {
-                "• Daily Steps (READ_STEPS):\n  Measures daily physical movement and active minutes to compute longitudinal activity baselines.",
-                "• Heart Rate (READ_HEART_RATE):\n  Tracks resting and active pulse trends to support cardiovascular wellness monitoring.",
-                "• Total Calories Burned (READ_TOTAL_CALORIES_BURNED):\n  Evaluates daily energy expenditure to assist lifestyle and nutrition tracking.",
-                "• Sleep Sessions (READ_SLEEP):\n  Measures nightly rest duration to analyze sleep consistency and recovery trajectories."
+                "• Daily Steps & Distance (READ_STEPS, READ_DISTANCE):\n  Measures daily physical movement, distance traveled, and active minutes to compute longitudinal activity baselines.",
+                "• Heart Rate & Resting Heart Rate (READ_HEART_RATE, READ_RESTING_HEART_RATE):\n  Tracks resting and active pulse readings synced from your smartwatch via Google Fit / Health Connect.",
+                "• Active & Total Calories Burned (READ_ACTIVE_CALORIES_BURNED, READ_TOTAL_CALORIES_BURNED):\n  Evaluates daily active and total energy expenditure to assist lifestyle and nutrition tracking.",
+                "• Sleep Sessions (READ_SLEEP):\n  Measures nightly rest duration to analyze sleep consistency and recovery trajectories.",
+                "• Blood Oxygen Saturation (READ_OXYGEN_SATURATION):\n  Tracks SpO2 readings captured by supported wearables for wellness trend awareness."
         };
 
         for (String perm : permsInfo) {

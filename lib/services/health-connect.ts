@@ -15,10 +15,45 @@ export interface HealthConnectPermissionsResult {
   resultCode?: number
 }
 
+export interface SyncedSmartwatchReading {
+  sensor_type: string
+  value: number
+  unit: string
+  device_id: string
+  recorded_at: string
+  metadata_json?: string
+}
+
+export interface HealthConnectSummary {
+  steps_today?: number
+  heart_rate_bpm?: number
+  heart_rate_time?: string
+  heart_rate_avg_24h?: number
+  resting_heart_rate_bpm?: number
+  active_calories_kcal?: number
+  total_calories_kcal?: number
+  distance_km?: number
+  sleep_hours_latest?: number
+  sleep_end_time?: string
+  spo2_percent?: number
+}
+
+export interface HealthConnectSyncResult {
+  syncedAt: string
+  windowDays: number
+  grantedPermissions: string[]
+  dataOrigins: string[]
+  summary: HealthConnectSummary
+  readings: SyncedSmartwatchReading[]
+  errors: Record<string, string>
+}
+
 export interface HealthConnectPluginInterface {
   checkAvailability(): Promise<HealthConnectAvailability>
   getGrantedPermissions(): Promise<HealthConnectPermissionsResult>
   requestPermissions(): Promise<HealthConnectPermissionsResult>
+  openHealthConnectSettings(): Promise<{ opened: boolean }>
+  syncHealthData(options?: { days?: number }): Promise<HealthConnectSyncResult>
 }
 
 const NativeHealthConnect = registerPlugin<HealthConnectPluginInterface>("HealthConnect")
@@ -28,7 +63,7 @@ export async function checkHealthConnectAvailability(): Promise<HealthConnectAva
     return {
       available: false,
       status: "NOT_NATIVE",
-      message: "Health Connect is only available on native Android devices.",
+      message: "Health Connect native bridge is active inside the LifeOS Android app.",
     }
   }
 
@@ -48,7 +83,7 @@ export async function getHealthConnectPermissions(): Promise<HealthConnectPermis
     return {
       granted: [],
       hasAllRequired: false,
-      totalRequired: 4,
+      totalRequired: 8,
       totalGranted: 0,
     }
   }
@@ -60,7 +95,7 @@ export async function getHealthConnectPermissions(): Promise<HealthConnectPermis
     return {
       granted: [],
       hasAllRequired: false,
-      totalRequired: 4,
+      totalRequired: 8,
       totalGranted: 0,
     }
   }
@@ -72,4 +107,20 @@ export async function requestHealthConnectPermissions(): Promise<HealthConnectPe
   }
 
   return await NativeHealthConnect.requestPermissions()
+}
+
+export async function openHealthConnectSettings(): Promise<{ opened: boolean }> {
+  if (!Capacitor.isNativePlatform()) {
+    throw new Error("Health Connect settings can only be opened on Android devices.")
+  }
+
+  return await NativeHealthConnect.openHealthConnectSettings()
+}
+
+export async function syncHealthConnectData(days = 7): Promise<HealthConnectSyncResult> {
+  if (!Capacitor.isNativePlatform()) {
+    throw new Error("Health Connect sync requires the LifeOS Android app.")
+  }
+
+  return await NativeHealthConnect.syncHealthData({ days })
 }

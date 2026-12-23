@@ -59,9 +59,10 @@
         </provider>
     </application>
 
-    <!-- Package Visibility for Health Connect on Android 11-13 -->
+    <!-- Package Visibility for Health Connect & Google Fit -->
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
+        <package android:name="com.google.android.apps.fitness" />
     </queries>
 
     <!-- Permissions -->
@@ -70,10 +71,14 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
-    <!-- Health Connect Read-Only Permissions (POC) -->
+    <!-- Health Connect Read-Only Permissions (Smartwatch / Google Fit Sync) -->
     <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE" />
     <uses-permission android:name="android.permission.health.READ_STEPS" />
     <uses-permission android:name="android.permission.health.READ_TOTAL_CALORIES_BURNED" />
+    <uses-permission android:name="android.permission.health.READ_ACTIVE_CALORIES_BURNED" />
+    <uses-permission android:name="android.permission.health.READ_DISTANCE" />
     <uses-permission android:name="android.permission.health.READ_SLEEP" />
+    <uses-permission android:name="android.permission.health.READ_OXYGEN_SATURATION" />
 </manifest>
 
