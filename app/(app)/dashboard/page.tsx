@@ -5,9 +5,7 @@ import { useRouter } from "next/navigation"
 import {
   Activity,
   AlertTriangle,
-  ArrowRight,
   BarChart3,
-  Bot,
   Brain,
   CheckCircle2,
   ChevronRight,
@@ -80,7 +78,6 @@ export default function DashboardPage() {
   const [stressStatus, setStressStatus] = useState<StressCurrentResponse | null>(null)
   const [showAllRecs, setShowAllRecs] = useState<boolean>(false)
 
-  const [aiQuestion, setAiQuestion] = useState<string>("")
   const [lastUpdatedTime, setLastUpdatedTime] = useState<string>("")
   const [latestInput, setLatestInput] = useState<Record<string, any> | null>(null)
 
@@ -193,12 +190,6 @@ export default function DashboardPage() {
     ? (showAllRecs ? recommendationResult.recommendations : recommendationResult.top_recommendations)
     : []
 
-  const handleAskAI = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!aiQuestion.trim()) return
-    router.push(`/assistant?q=${encodeURIComponent(aiQuestion)}` as any)
-  }
-
   // Audited Sleep Classification Logic
   const rawSleep = Number(latestInput?.sleep_hours ?? heartResult?.rawInput?.sleep_hours ?? 7.0)
   const getSleepClassification = (hours: number) => {
@@ -295,29 +286,6 @@ export default function DashboardPage() {
             </div>
           </div>
         )}
-
-        {/* Quick Assistant Query Strip */}
-        <div className="rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/80 via-white to-sky-50/50 p-4 shadow-xs">
-          <form onSubmit={handleAskAI} className="flex flex-col sm:flex-row items-center gap-3">
-            <div className="flex items-center gap-2 text-indigo-900 font-semibold text-xs whitespace-nowrap">
-              <Bot className="h-4 w-4 text-brand-600" />
-              <span>Ask AI Copilot:</span>
-            </div>
-            <input
-              type="text"
-              placeholder="Ask LifeOS why your hypertension or diabetes screening indicator is elevated..."
-              value={aiQuestion}
-              onChange={(e) => setAiQuestion(e.target.value)}
-              className="flex-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
-            />
-            <button
-              type="submit"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition"
-            >
-              Query Assistant <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </form>
-        </div>
 
         {/* Quick System Summary Pills */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -1283,9 +1251,9 @@ export default function DashboardPage() {
                 </div>
               </div>
               <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 space-y-1">
-                <div className="font-bold text-slate-900">Attached RAG Context</div>
+                <div className="font-bold text-slate-900">Layer B Wellness Isolation</div>
                 <div className="text-slate-600 leading-relaxed">
-                  Active user health snapshot attached to Gemini AI Assistant queries for personalized, safety-guardrailed responses.
+                  Sleep, Physical Activity, USDA Nutrition, and Stress Intelligence evaluate lifestyle habits independently without altering Layer A clinical risk probabilities.
                 </div>
               </div>
             </div>
