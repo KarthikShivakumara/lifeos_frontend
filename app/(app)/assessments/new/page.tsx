@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { SiteShell } from "@/components/layout/site-shell"
 import { AssessmentForm } from "@/components/forms/assessment-form"
+import { authApi } from "@/lib/api"
 
 export default function NewAssessmentPage() {
   const router = useRouter()
@@ -16,6 +17,9 @@ export default function NewAssessmentPage() {
       return
     }
     setToken(stored)
+    authApi.me(stored).catch(() => {
+      // 401 is handled centrally in apiFetch (clears stale token and redirects to /login?expired=1)
+    })
   }, [router])
 
   return (

@@ -1,7 +1,7 @@
 "use client"
 
 import type { FormEvent } from "react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { authApi } from "@/lib/api"
@@ -12,7 +12,17 @@ import { Input } from "@/components/ui/input"
 export default function LoginPage() {
   const router = useRouter()
   const [error, setError] = useState("")
+  const [sessionNotice, setSessionNotice] = useState(false)
   const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const sp = new URLSearchParams(window.location.search)
+      if (sp.get("expired") === "1") {
+        setSessionNotice(true)
+      }
+    }
+  }, [])
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -43,6 +53,11 @@ export default function LoginPage() {
           <CardTitle>Welcome back</CardTitle>
           <CardDescription>Sign in to review your health twin, predictions, and recommendations.</CardDescription>
         </div>
+        {sessionNotice ? (
+          <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800">
+            Your session expired or the server restarted. Please sign in (or create a fresh account if using the free cloud demo database).
+          </div>
+        ) : null}
         <form onSubmit={onSubmit} className="space-y-4">
           <Input name="email" type="email" placeholder="Email" required />
           <Input name="password" type="password" placeholder="Password" required minLength={8} maxLength={72} />
