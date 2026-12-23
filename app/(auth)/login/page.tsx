@@ -23,6 +23,10 @@ export default function LoginPage() {
       const email = String(formData.get("email") || "")
       const password = String(formData.get("password") || "")
       const response = await authApi.login(email, password)
+      try {
+        localStorage.clear()
+        sessionStorage.clear()
+      } catch {}
       localStorage.setItem("lifeos_token", response.access_token)
       router.push("/dashboard")
     } catch (err) {

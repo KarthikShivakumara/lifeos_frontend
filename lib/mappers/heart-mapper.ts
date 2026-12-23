@@ -70,19 +70,28 @@ export function mapGlucoseToOrdinal(value: number | undefined): number | undefin
 }
 
 export function mapAssessmentToHeartPayload(formData: Record<string, any>): HeartPredictionRequest {
-  const age_years = Number(formData.age ?? formData.age_years ?? 45)
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
+  const rawAge = Number(formData.age ?? formData.age_years ?? 45)
+  const age_years = clamp(isNaN(rawAge) ? 45 : rawAge, 18.0, 100.0)
   const sex = mapGenderToSex(formData.gender ?? formData.sex)
-  const height_cm = Number(formData.height_cm ?? 170)
-  const weight_kg = Number(formData.weight_kg ?? 70)
+  const rawHeight = Number(formData.height_cm ?? 170)
+  const rawWeight = Number(formData.weight_kg ?? 70)
+  const height_cm = clamp(isNaN(rawHeight) ? 170 : rawHeight, 100.0, 220.0)
+  const weight_kg = clamp(isNaN(rawWeight) ? 70 : rawWeight, 30.0, 250.0)
 
   let bmi: number | undefined = formData.bmi !== undefined && formData.bmi !== null && formData.bmi !== "" ? Number(formData.bmi) : undefined
 
   if ((bmi === undefined || isNaN(bmi)) && height_cm > 0 && weight_kg > 0) {
     bmi = Number((weight_kg / Math.pow(height_cm / 100.0, 2)).toFixed(2))
   }
+  if (bmi !== undefined && !isNaN(bmi)) {
+    bmi = clamp(bmi, 10.0, 80.0)
+  }
 
-  const systolic_bp_mmHg = Number(formData.systolic_bp ?? formData.systolic_bp_mmHg ?? 120)
-  const diastolic_bp_mmHg = Number(formData.diastolic_bp ?? formData.diastolic_bp_mmHg ?? 80)
+  const rawSbp = Math.round(Number(formData.systolic_bp ?? formData.systolic_bp_mmHg ?? 120))
+  const rawDbp = Number(formData.diastolic_bp ?? formData.diastolic_bp_mmHg ?? 80)
+  const systolic_bp_mmHg = clamp(isNaN(rawSbp) ? 120 : rawSbp, 70, 250)
+  const diastolic_bp_mmHg = clamp(isNaN(rawDbp) ? 80 : rawDbp, 40.0, 150.0)
 
   const smoking_status = mapSmokingToStatus(formData.smoking_status)
   const alcohol_status = mapAlcoholToStatus(formData.alcohol_use ?? formData.alcohol_status)

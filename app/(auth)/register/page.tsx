@@ -24,6 +24,10 @@ export default function RegisterPage() {
       const email = String(formData.get("email") || "")
       const password = String(formData.get("password") || "")
       await authApi.register(full_name, email, password)
+      try {
+        localStorage.clear()
+        sessionStorage.clear()
+      } catch {}
       router.push("/login")
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to register")

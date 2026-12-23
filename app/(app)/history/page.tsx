@@ -21,9 +21,7 @@ export default function HistoryPage() {
       .list(token)
       .then((res) => setSnapshots(res.snapshots))
       .catch(() => {
-        // Fallback to localStorage history array
-        const cached: HealthSnapshot[] = JSON.parse(localStorage.getItem("lifeos_health_history") || "[]")
-        setSnapshots(cached)
+        setSnapshots([])
       })
       .finally(() => setLoading(false))
   }
@@ -42,7 +40,6 @@ export default function HistoryPage() {
     }
     const updated = snapshots.filter((s) => s.id !== id)
     setSnapshots(updated)
-    localStorage.setItem("lifeos_health_history", JSON.stringify(updated))
   }
 
   const handleClearAll = async () => {
@@ -53,7 +50,6 @@ export default function HistoryPage() {
       // Local fallback
     }
     setSnapshots([])
-    localStorage.setItem("lifeos_health_history", "[]")
     setConfirmClear(false)
   }
 
@@ -64,7 +60,7 @@ export default function HistoryPage() {
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">Health Assessment History</h1>
             <p className="text-sm text-slate-600 mt-1">
-              Complete historical record of submitted health assessments, 4-disease model evaluations, Risk Fusion scores, and personalized recommendations.
+              Complete historical record of submitted health assessments, 6-disease model evaluations, Risk Fusion scores, and personalized recommendations.
             </p>
           </div>
           {snapshots.length > 0 ? (
@@ -89,7 +85,7 @@ export default function HistoryPage() {
             <div className="text-4xl">📋</div>
             <CardTitle>No Health Assessments Yet</CardTitle>
             <CardDescription>
-              Complete your first universal health assessment to start tracking 4-disease risks, fusion scores, and longitudinal health trends.
+              Complete your first universal health assessment to start tracking 6-disease risks, fusion scores, and longitudinal health trends.
             </CardDescription>
             <div className="pt-2">
               <Button onClick={() => router.push("/assessments/new" as any)}>New Assessment</Button>
@@ -110,7 +106,7 @@ export default function HistoryPage() {
               return (
                 <div
                   key={snap.id}
-                  onClick={() => router.push(`/history/${snap.id}` as any)}
+                  onClick={() => router.push(`/history/latest?id=${encodeURIComponent(snap.id)}` as any)}
                   className="group cursor-pointer rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-xs hover:border-indigo-300 hover:shadow-md transition-all"
                 >
                   <div className="flex items-center justify-between">
@@ -152,7 +148,7 @@ export default function HistoryPage() {
                     <div className="rounded-xl bg-slate-50 p-3 border border-slate-100">
                       <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Disease Models</div>
                       <div className="text-sm font-semibold text-slate-800 mt-0.5">
-                        {dis?.heart ? "❤️ " : ""}{dis?.diabetes ? "🩸 " : ""}{dis?.hypertension ? "🫀 " : ""}{dis?.obesity ? "⚖️ " : ""}
+                        {dis?.heart ? "❤️ " : ""}{dis?.diabetes ? "🩸 " : ""}{dis?.hypertension ? "🫀 " : ""}{dis?.obesity ? "⚖️ " : ""}{dis?.stroke ? "🧠 " : ""}{dis?.ckd ? "🫘 " : ""}
                       </div>
                     </div>
 

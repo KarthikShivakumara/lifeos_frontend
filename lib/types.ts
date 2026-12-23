@@ -137,6 +137,7 @@ export type FeatureContribution = {
   contribution: number
   direction: "increases_risk" | "decreases_risk"
   human_readable: string
+  actual_value?: any
 }
 
 export type HeartExplanationResponse = {
@@ -331,6 +332,8 @@ export type RiskFusionRequest = {
   diabetes?: DiseaseInputItem | null
   hypertension?: DiseaseInputItem | null
   obesity?: DiseaseInputItem | null
+  stroke?: DiseaseInputItem | null
+  ckd?: DiseaseInputItem | null
 }
 
 export type RankedDiseaseItem = {
@@ -343,6 +346,18 @@ export type RankedDiseaseItem = {
   risk_level: "low" | "moderate" | "high" | "very_high"
   threshold: number
   model: string
+  weight?: number
+  normalized_weight?: number
+  weighted_contribution_percentage?: number
+  status?: string
+}
+
+export type DataCompletenessInfo = {
+  required_inputs_percentage: number
+  optional_labs_percentage: number
+  overall_completeness_percentage: number
+  ckd_screening_mode: string
+  evaluated_models_ratio: string
 }
 
 export type RiskFusionResult = {
@@ -360,7 +375,12 @@ export type RiskFusionResult = {
   multiple_very_high_risk: boolean
   top_contributors_by_disease: Record<string, Record<string, any>[]>
   available_diseases_count: number
+  total_models_count?: number
+  evaluated_models_ratio?: string
   missing_diseases: string[]
+  has_high_risk_condition?: boolean
+  high_priority_alert?: string | null
+  data_completeness?: DataCompletenessInfo | null
   disclaimer: string
 }
 
@@ -399,6 +419,9 @@ export type RecommendationRequest = {
   diabetes?: Record<string, any> | null
   hypertension?: Record<string, any> | null
   obesity?: Record<string, any> | null
+  stroke?: Record<string, any> | null
+  ckd?: Record<string, any> | null
+  activity?: Record<string, any> | null
   risk_fusion?: Record<string, any> | null
 }
 
@@ -562,14 +585,16 @@ export type StrokePredictionResponse = {
 }
 
 export type StrokeExplanationResponse = {
-  disease: "stroke"
+  disease: "stroke" | string
   base_value: number
-  top_contributions: Array<{
-    feature: string
-    contribution: number
-    direction: "increases_risk" | "decreases_risk"
-    human_readable: string
-  }>
+  risk_score?: number
+  risk_level?: string
+  threshold?: number
+  prediction?: number
+  model?: string
+  model_version?: string
+  top_contributions: FeatureContribution[]
+  top_contributors?: FeatureContribution[]
   explanation_summary: string
 }
 
@@ -602,7 +627,7 @@ export type CKDPredictionRequest = {
 }
 
 export type CKDPredictionResponse = {
-  disease: "ckd"
+  disease: "ckd" | string
   risk_score: number
   risk_level: "low" | "moderate" | "high" | "very_high"
   threshold: number
@@ -613,14 +638,16 @@ export type CKDPredictionResponse = {
 }
 
 export type CKDExplanationResponse = {
-  disease: "ckd"
+  disease: "ckd" | string
   base_value: number
-  top_contributions: Array<{
-    feature: string
-    contribution: number
-    direction: "increases_risk" | "decreases_risk"
-    human_readable: string
-  }>
+  risk_score?: number
+  risk_level?: string
+  threshold?: number
+  prediction?: number
+  model?: string
+  model_version?: string
+  top_contributions: FeatureContribution[]
+  top_contributors?: FeatureContribution[]
   explanation_summary: string
 }
 
@@ -713,7 +740,7 @@ export type MonthlyHealthReport = {
     steps_30d_avg: number
   }
   consistency_score: number
-  recommendation_adherence_rate: number
+  recommendation_adherence_rate: number | null
   key_focus_areas: string[]
   summary_text: string
   disclaimer: string
@@ -971,6 +998,3 @@ export type StressRecommendationItem = {
   priority: "HIGH" | "MEDIUM" | "LOW"
   category: string
 }
-
-
-

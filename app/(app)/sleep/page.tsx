@@ -64,7 +64,7 @@ export default function SleepPage() {
     setPredicting(true)
     try {
       const res = await sleepApi.predict({
-        gender: "male",
+        gender: "Male",
         age: 30,
         occupation: "Engineer",
         sleep_duration: currentDuration,

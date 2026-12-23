@@ -72,14 +72,35 @@ export default function ReportsPortalPage() {
           </div>
         </div>
 
-        <Link
-          href="/reports/demo-lab"
-          className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2.5 text-xs font-bold text-white shadow-md hover:from-emerald-700 hover:to-teal-700 transition-all self-start md:self-auto"
-        >
-          <FlaskConical className="h-4 w-4" />
-          <span>Launch 7-Day Demo Lab</span>
-          <ChevronRight className="h-4 w-4" />
-        </Link>
+        <div className="flex items-center gap-2.5 self-start md:self-auto flex-wrap">
+          <button
+            onClick={async () => {
+              try {
+                setDownloadingPdf(true)
+                await reportApi.downloadPdf("latest")
+              } catch (e) {
+                alert("Could not generate PDF. Please ensure your backend is running and an assessment snapshot exists.")
+              } finally {
+                setDownloadingPdf(false)
+              }
+            }}
+            disabled={downloadingPdf}
+            title="Download single-snapshot clinical health assessment summary PDF"
+            className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-xs transition-all"
+          >
+            <Download className="h-4 w-4 text-emerald-600" />
+            <span>{downloadingPdf ? "Generating PDF..." : "Export Clinical Snapshot (PDF)"}</span>
+          </button>
+
+          <Link
+            href="/reports/demo-lab"
+            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2.5 text-xs font-bold text-white shadow-md hover:from-emerald-700 hover:to-teal-700 transition-all"
+          >
+            <FlaskConical className="h-4 w-4" />
+            <span>Launch 7-Day Demo Lab</span>
+            <ChevronRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
 
       {/* Primary Navigation Hub */}
@@ -174,23 +195,6 @@ export default function ReportsPortalPage() {
               </div>
               <div className="flex items-center gap-2 self-start sm:self-auto">
                 <button
-                  onClick={async () => {
-                    try {
-                      setDownloadingPdf(true)
-                      await reportApi.downloadPdf("latest")
-                    } catch (e) {
-                      alert("Could not generate PDF. Please ensure your backend is running.")
-                    } finally {
-                      setDownloadingPdf(false)
-                    }
-                  }}
-                  disabled={downloadingPdf}
-                  className="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 text-xs font-semibold shadow-xs flex items-center gap-1.5 transition-all"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>{downloadingPdf ? "Generating PDF..." : "Download Official PDF"}</span>
-                </button>
-                <button
                   onClick={() => window.print()}
                   className="rounded-xl border border-slate-200 dark:border-slate-800 px-3.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
                 >
@@ -259,11 +263,21 @@ export default function ReportsPortalPage() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 p-4">
                 <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">Adherence Rate</div>
-                <div className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">{Math.round(monthlyReport.recommendation_adherence_rate * 100)}%</div>
+                <div className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">
+                  {monthlyReport.recommendation_adherence_rate !== null && monthlyReport.recommendation_adherence_rate !== undefined
+                    ? `${Math.round(monthlyReport.recommendation_adherence_rate * 100)}%`
+                    : "No data recorded"}
+                </div>
+                <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  {monthlyReport.recommendation_adherence_rate !== null && monthlyReport.recommendation_adherence_rate !== undefined
+                    ? "30-day recommendation feedback"
+                    : "No feedback recorded in past 30 days"}
+                </div>
               </div>
               <div className="rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 p-4">
                 <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">Consistency Score</div>
                 <div className="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">{Math.round(monthlyReport.consistency_score * 100)}%</div>
+                <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">Longitudinal check-in frequency</div>
               </div>
             </div>
 

@@ -59,17 +59,14 @@ function AssistantContent() {
       handleSend(queryParam)
     }
 
-    const cachedHistory: HealthSnapshot[] = JSON.parse(localStorage.getItem("lifeos_health_history") || "[]")
-    if (cachedHistory.length > 0) {
-      setLatestSnapshot(cachedHistory[0])
-    } else {
-      historyApi
-        .list()
-        .then((res) => {
-          if (res.snapshots.length > 0) setLatestSnapshot(res.snapshots[0])
-        })
-        .catch(() => null)
-    }
+    const token = localStorage.getItem("lifeos_token") || undefined
+    historyApi
+      .list(token)
+      .then((res) => {
+        if (res.snapshots.length > 0) setLatestSnapshot(res.snapshots[0])
+        else setLatestSnapshot(null)
+      })
+      .catch(() => setLatestSnapshot(null))
   }, [queryParam])
 
   useEffect(() => {

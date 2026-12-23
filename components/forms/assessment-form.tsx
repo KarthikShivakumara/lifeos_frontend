@@ -43,7 +43,9 @@ import {
   recommendationEngineApi,
   riskFusionApi,
   predictStroke,
+  explainStroke,
   predictCKD,
+  explainCKD,
 } from "@/lib/api"
 import { mapAssessmentToDiabetesPayload } from "@/lib/mappers/diabetes-mapper"
 import { mapAssessmentToHeartPayload } from "@/lib/mappers/heart-mapper"
@@ -310,11 +312,13 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
       setAnalysisPhase(3)
       setStatus("Step 3/5: Computing SHAP feature attributions across disease models...")
 
-      const [heartExplainRes, diabetesExplainRes, htnExplainRes, obesityExplainRes] = await Promise.allSettled([
+      const [heartExplainRes, diabetesExplainRes, htnExplainRes, obesityExplainRes, strokeExplainRes, ckdExplainRes] = await Promise.allSettled([
         heartPred ? heartApi.explain(heartPayload, token) : Promise.reject("Skipped"),
         diabetesPred ? diabetesApi.explain(diabetesPayload, token) : Promise.reject("Skipped"),
         htnPred ? hypertensionApi.explain(htnPayload, token) : Promise.reject("Skipped"),
         obesityPred ? obesityApi.explain(obesityPayload, token) : Promise.reject("Skipped"),
+        strokePred ? explainStroke(strokePayload) : Promise.reject("Skipped"),
+        ckdPred ? explainCKD(ckdPayload) : Promise.reject("Skipped"),
       ])
 
       let heartExplain: HeartExplanationResponse | null = null
@@ -336,6 +340,19 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
       let obesityExplainErr: string | null = null
       if (obesityExplainRes.status === "fulfilled") obesityExplain = obesityExplainRes.value
       else obesityExplainErr = "Obesity explanation temporarily unavailable."
+
+      let strokeExplain: any = null
+      let strokeExplainErr: string | null = null
+      if (strokeExplainRes.status === "fulfilled") strokeExplain = strokeExplainRes.value
+      else strokeExplainErr = "Stroke explanation temporarily unavailable."
+
+      let ckdExplain: any = null
+      let ckdExplainErr: string | null = null
+      if (ckdExplainRes.status === "fulfilled") ckdExplain = ckdExplainRes.value
+      else ckdExplainErr = "CKD explanation temporarily unavailable."
+
+      const isLabEnhanced = isLabEnhancedCKD(values)
+      const ckdWithMeta = ckdPred ? { ...ckdPred, is_lab_enhanced: isLabEnhanced, evaluatedAt: new Date().toISOString() } : null
 
       // Cache detailed results for all 6 clinical disease models
       if (heartPred) {
@@ -362,14 +379,17 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
           JSON.stringify({ prediction: obesityPred, explanation: obesityExplain, explanationError: obesityExplainErr, rawInput: values, payload: obesityPayload, evaluatedAt: new Date().toISOString() })
         )
       }
-      const isLabEnhanced = isLabEnhancedCKD(values)
-      const ckdWithMeta = ckdPred ? { ...ckdPred, is_lab_enhanced: isLabEnhanced, evaluatedAt: new Date().toISOString() } : null
-
       if (strokePred) {
-        localStorage.setItem("lifeos_stroke_result", JSON.stringify({ ...strokePred, evaluatedAt: new Date().toISOString() }))
+        localStorage.setItem(
+          "lifeos_stroke_result",
+          JSON.stringify({ prediction: strokePred, explanation: strokeExplain, explanationError: strokeExplainErr, rawInput: values, payload: strokePayload, evaluatedAt: new Date().toISOString() })
+        )
       }
       if (ckdWithMeta) {
-        localStorage.setItem("lifeos_ckd_result", JSON.stringify(ckdWithMeta))
+        localStorage.setItem(
+          "lifeos_ckd_result",
+          JSON.stringify({ prediction: ckdWithMeta, explanation: ckdExplain, explanationError: ckdExplainErr, rawInput: values, payload: ckdPayload, evaluatedAt: new Date().toISOString() })
+        )
       }
 
       setAnalysisPhase(4)
@@ -380,6 +400,8 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
         diabetes: diabetesPred ? { disease: "diabetes", risk_score: diabetesPred.risk_score, prediction: diabetesPred.prediction, threshold: diabetesPred.threshold, model: diabetesPred.model, top_contributors: (diabetesExplain?.top_contributors as any) ?? [] } : null,
         hypertension: htnPred ? { disease: "hypertension", risk_score: htnPred.risk_score, prediction: htnPred.prediction, threshold: htnPred.threshold, model: htnPred.model, top_contributors: (htnExplain?.top_contributors as any) ?? [] } : null,
         obesity: obesityPred ? { disease: "obesity", risk_score: obesityPred.risk_score, prediction: obesityPred.prediction, threshold: obesityPred.threshold, model: obesityPred.model, top_contributors: (obesityExplain?.top_contributors as any) ?? [] } : null,
+        stroke: strokePred ? { disease: "stroke", risk_score: strokePred.risk_score, prediction: strokePred.prediction, threshold: strokePred.threshold, model: strokePred.model, top_contributors: (strokeExplain?.top_contributors as any) ?? [] } : null,
+        ckd: ckdWithMeta ? { disease: "ckd", risk_score: ckdWithMeta.risk_score, prediction: ckdWithMeta.prediction, threshold: ckdWithMeta.threshold, model: ckdWithMeta.model, top_contributors: (ckdExplain?.top_contributors as any) ?? [] } : null,
       }
 
       let fusionResult: RiskFusionResult | null = null
@@ -396,6 +418,8 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
         diabetes: diabetesPred ? { ...diabetesPred, explanation: diabetesExplain } : null,
         hypertension: htnPred ? { ...htnPred, explanation: htnExplain } : null,
         obesity: obesityPred ? { ...obesityPred, explanation: obesityExplain } : null,
+        stroke: strokePred ? { ...strokePred, explanation: strokeExplain } : null,
+        ckd: ckdWithMeta ? { ...ckdWithMeta, explanation: ckdExplain } : null,
         risk_fusion: fusionResult as any,
       }
 
@@ -448,12 +472,12 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
         timestamp: new Date().toISOString(),
         assessment_input: values,
         disease_results: {
-          heart: heartPred,
-          diabetes: diabetesPred,
-          hypertension: htnPred,
-          obesity: obesityPred,
-          stroke: strokePred,
-          ckd: ckdWithMeta,
+          heart: heartPred ? { prediction: heartPred, explanation: heartExplain, explanationError: heartExplainErr, rawInput: values, payload: heartPayload } : null,
+          diabetes: diabetesPred ? { prediction: diabetesPred, explanation: diabetesExplain, explanationError: diabetesExplainErr, rawInput: values, payload: diabetesPayload } : null,
+          hypertension: htnPred ? { prediction: htnPred, explanation: htnExplain, explanationError: htnExplainErr, rawInput: values, payload: htnPayload } : null,
+          obesity: obesityPred ? { prediction: obesityPred, explanation: obesityExplain, explanationError: obesityExplainErr, rawInput: values, payload: obesityPayload } : null,
+          stroke: strokePred ? { prediction: strokePred, explanation: strokeExplain, explanationError: strokeExplainErr, rawInput: values, payload: strokePayload } : null,
+          ckd: ckdWithMeta ? { prediction: ckdWithMeta, explanation: ckdExplain, explanationError: ckdExplainErr, rawInput: values, payload: ckdPayload } : null,
         },
         risk_fusion: fusionResult,
         recommendations: recResult?.recommendations || [],
@@ -478,9 +502,6 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
       } catch (err) {
         console.warn("History API warning:", err)
       }
-
-      const existingHistory: HealthSnapshot[] = JSON.parse(localStorage.getItem("lifeos_health_history") || "[]")
-      localStorage.setItem("lifeos_health_history", JSON.stringify([newSnapshot as HealthSnapshot, ...existingHistory].slice(0, 100)))
 
       await new Promise((r) => setTimeout(r, 300))
       onCreated()

@@ -124,6 +124,7 @@ export const historyApi = {
   create: (snapshot: Partial<HealthSnapshot>, token?: string) =>
     apiFetch<HealthSnapshot>("/history", { method: "POST", token, body: JSON.stringify(snapshot) }),
   list: (token?: string) => apiFetch<HealthHistoryResponse>("/history", { token }),
+  latest: (token?: string) => apiFetch<HealthSnapshot>("/history/latest", { token }),
   get: (snapshotId: string, token?: string) => apiFetch<HealthSnapshot>(`/history/${snapshotId}`, { token }),
   delete: (snapshotId: string, token?: string) => apiFetch<{ status: string; deleted_id: string }>(`/history/${snapshotId}`, { method: "DELETE", token }),
   clear: (token?: string) => apiFetch<{ status: string; cleared_count: number }>("/history", { method: "DELETE", token }),
@@ -199,7 +200,7 @@ export const reportApi = {
     const url = window.URL.createObjectURL(blob)
     const a = document.createElement("a")
     a.href = url
-    a.download = `LifeOS_Health_Report_${snapshotId}.pdf`
+    a.download = `LifeOS_Clinical_Report_${snapshotId}.pdf`
     document.body.appendChild(a)
     a.click()
     window.URL.revokeObjectURL(url)

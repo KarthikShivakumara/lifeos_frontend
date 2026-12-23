@@ -88,8 +88,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }, [pathname])
 
   const handleLogout = () => {
-    localStorage.removeItem("lifeos_token")
-    localStorage.removeItem("lifeos_user")
+    try {
+      localStorage.clear()
+      sessionStorage.clear()
+    } catch (e) {
+      console.warn("Storage clear error on logout:", e)
+    }
     window.location.href = "/login"
   }
 

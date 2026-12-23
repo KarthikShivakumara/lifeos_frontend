@@ -12,9 +12,13 @@ export function isLabEnhancedCKD(formData: Record<string, any>): boolean {
 }
 
 export function mapAssessmentToCKDPayload(formData: Record<string, any>): CKDPredictionRequest {
-  const age = Number(formData.age ?? 45)
-  const bp = Number(formData.systolic_bp ?? 120)
-  const bgr = Number(formData.blood_glucose ?? formData.glucose ?? 100)
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
+  const rawAge = Number(formData.age ?? 45)
+  const rawBp = Number(formData.systolic_bp ?? 120)
+  const rawBgr = Number(formData.blood_glucose ?? formData.glucose ?? 100)
+  const age = clamp(isNaN(rawAge) ? 45 : rawAge, 1.0, 120.0)
+  const bp = clamp(isNaN(rawBp) ? 120 : rawBp, 40.0, 220.0)
+  const bgr = clamp(isNaN(rawBgr) ? 100 : rawBgr, 30.0, 600.0)
   const htn = bp >= 140 || formData.hypertension === "yes" || formData.hypertension === 1 ? "yes" : "no"
   const dm = bgr >= 126 || formData.family_history_diabetes === "yes" || formData.diabetes === "yes" ? "yes" : "no"
 

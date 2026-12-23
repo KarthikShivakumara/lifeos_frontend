@@ -38,7 +38,9 @@ export function mapHeartDiseaseToStatus(field?: string | number): number | undef
 }
 
 export function mapAssessmentToDiabetesPayload(formData: Record<string, any>): DiabetesPredictionRequest {
-  const age_years = Number(formData.age ?? formData.age_years ?? 45)
+  const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
+  const rawAge = Number(formData.age ?? formData.age_years ?? 45)
+  const age_years = clamp(isNaN(rawAge) ? 45 : rawAge, 18.0, 100.0)
   const sex = mapGenderToSex(formData.gender ?? formData.sex)
 
   const height_cm = Number(formData.height_cm ?? 170)
@@ -48,10 +50,15 @@ export function mapAssessmentToDiabetesPayload(formData: Record<string, any>): D
   if ((bmi === undefined || isNaN(bmi)) && height_cm > 0 && weight_kg > 0) {
     bmi = Number((weight_kg / Math.pow(height_cm / 100.0, 2)).toFixed(2))
   }
+  if (bmi !== undefined && !isNaN(bmi)) {
+    bmi = clamp(bmi, 10.0, 80.0)
+  }
 
   const raw_glucose = formData.blood_glucose ?? formData.glucose
-  const blood_glucose_level = mapGlucoseToBloodGlucose(raw_glucose !== undefined && raw_glucose !== "" ? Number(raw_glucose) : undefined)
-  const hba1c_level = formData.hba1c !== undefined && formData.hba1c !== null && formData.hba1c !== "" ? Number(formData.hba1c) : undefined
+  const mapped_glucose = mapGlucoseToBloodGlucose(raw_glucose !== undefined && raw_glucose !== "" ? Number(raw_glucose) : undefined)
+  const blood_glucose_level = mapped_glucose !== undefined && !isNaN(mapped_glucose) ? clamp(mapped_glucose, 50.0, 350.0) : undefined
+  const raw_hba1c = formData.hba1c !== undefined && formData.hba1c !== null && formData.hba1c !== "" ? Number(formData.hba1c) : undefined
+  const hba1c_level = raw_hba1c !== undefined && !isNaN(raw_hba1c) ? clamp(raw_hba1c, 3.5, 15.0) : undefined
 
   const systolic_bp = formData.systolic_bp !== undefined ? Number(formData.systolic_bp) : undefined
   const diastolic_bp = formData.diastolic_bp !== undefined ? Number(formData.diastolic_bp) : undefined

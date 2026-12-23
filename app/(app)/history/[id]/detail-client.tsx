@@ -11,24 +11,25 @@ import type { HealthSnapshot } from "@/lib/types"
 export function SnapshotDetailClient() {
   const params = useParams()
   const router = useRouter()
-  const snapshotId = params?.id as string
+  const paramId = params?.id as string
+  const [snapshotId, setSnapshotId] = useState<string>(paramId)
 
   const [snapshot, setSnapshot] = useState<HealthSnapshot | null>(null)
   const [loading, setLoading] = useState<boolean>(true)
 
   useEffect(() => {
-    if (!snapshotId) return
+    const queryId =
+      typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("id") : null
+    const targetId = queryId || paramId
+    if (!targetId) return
+    setSnapshotId(targetId)
     const token = localStorage.getItem("lifeos_token") || undefined
     historyApi
-      .get(snapshotId, token)
+      .get(targetId, token)
       .then(setSnapshot)
-      .catch(() => {
-        const cached: HealthSnapshot[] = JSON.parse(localStorage.getItem("lifeos_health_history") || "[]")
-        const found = cached.find((s) => s.id === snapshotId)
-        setSnapshot(found || null)
-      })
+      .catch(() => setSnapshot(null))
       .finally(() => setLoading(false))
-  }, [snapshotId])
+  }, [paramId])
 
   if (loading) {
     return (
@@ -96,10 +97,17 @@ export function SnapshotDetailClient() {
         ) : null}
 
         <div className="grid gap-4 md:grid-cols-2">
-          {["heart", "diabetes", "hypertension", "obesity"].map((key) => {
+          {["heart", "diabetes", "hypertension", "obesity", "stroke", "ckd"].map((key) => {
             const res = dis[key]
             if (!res) return null
-            const nameMap: Record<string, string> = { heart: "Heart Disease", diabetes: "Diabetes", hypertension: "Hypertension", obesity: "Obesity" }
+            const nameMap: Record<string, string> = {
+              heart: "Heart Disease",
+              diabetes: "Diabetes",
+              hypertension: "Hypertension",
+              obesity: "Obesity",
+              stroke: "Ischemic Stroke",
+              ckd: "Chronic Kidney Disease",
+            }
             const pred = res.prediction ?? res
             const explain = res.explanation
 

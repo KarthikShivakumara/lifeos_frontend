@@ -9,6 +9,7 @@ import { apiUrl } from "@/lib/utils"
 export default function AdminPage() {
   const router = useRouter()
   const [data, setData] = useState<{ users: number; predictions: number; reports: number; activity_logs: number } | null>(null)
+  const [error, setError] = useState<string | null>(null)
   useEffect(() => {
     const token = localStorage.getItem("lifeos_token") ?? ""
     if (!token) {
@@ -16,11 +17,23 @@ export default function AdminPage() {
       return
     }
     fetch(apiUrl("/admin/dashboard"), { headers: { Authorization: `Bearer ${token}` } })
-      .then((res) => res.json())
+      .then(async (res) => {
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => null)
+          throw new Error(errBody?.detail || `Access restricted (HTTP ${res.status})`)
+        }
+        return res.json()
+      })
       .then(setData)
+      .catch((err) => setError(err?.message || "Unable to load admin metrics."))
   }, [router])
   return (
     <SiteShell>
+      {error ? (
+        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
+          {error}
+        </div>
+      ) : null}
       <div className="grid gap-4 md:grid-cols-4">
         <Card><CardTitle>Users</CardTitle><p className="mt-2 text-3xl font-semibold">{data?.users ?? 0}</p></Card>
         <Card><CardTitle>Predictions</CardTitle><p className="mt-2 text-3xl font-semibold">{data?.predictions ?? 0}</p></Card>
