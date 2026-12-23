@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 
 const features = [
-  { title: "Multi-Agent Intelligence", desc: "Prediction, coaching, recommendation, and IoT ingestion are split into clean service boundaries.", icon: Brain },
+  { title: "Multi-Model Intelligence", desc: "Prediction, risk fusion, recommendation, wellness, and IoT ingestion are split into clean service boundaries.", icon: Brain },
   { title: "Explainable Health Risk", desc: "Built-in feature attribution and transparent risk breakdowns keep the system decision-support only.", icon: ShieldCheck },
   { title: "Premium SaaS UX", desc: "Glassmorphism, motion, dashboards, and responsive layouts tuned for a polished presentation.", icon: Sparkles }
 ]
@@ -36,7 +36,7 @@ export default function HomePage() {
               Predict lifestyle risk before disease patterns take hold.
             </h1>
             <p className="max-w-2xl text-lg text-slate-600">
-              LifeOS combines health assessments, digital health twins, explainable prediction models, and an AI coach into one production-ready preventive care platform.
+              LifeOS combines health assessments, digital health twins, explainable prediction models, and wellness intelligence into one production-ready preventive care platform.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/login"><Button>Enter Platform</Button></Link>

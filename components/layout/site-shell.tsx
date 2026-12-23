@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation"
 import {
   Activity,
   Bell,
-  Bot,
   Brain,
   FileText,
   History,
@@ -18,7 +17,6 @@ import {
   Settings,
   ShieldCheck,
   Stethoscope,
-  User,
   Utensils,
   X,
 } from "lucide-react"
@@ -43,7 +41,6 @@ const navGroups: NavGroup[] = [
     group: "HEALTH",
     items: [
       { href: "/assessments/new", label: "Assessment", icon: Stethoscope },
-      { href: "/assistant", label: "AI Assistant", icon: Bot },
       { href: "/history", label: "History & Trends", icon: History },
       { href: "/notifications", label: "Notifications", icon: Bell },
     ],
@@ -61,7 +58,6 @@ const navGroups: NavGroup[] = [
   {
     group: "INSIGHTS",
     items: [
-      { href: "/coach", label: "AI Coach", icon: Bot },
       { href: "/reports", label: "Reports & Demo", icon: FileText },
       { href: "/sensors", label: "Sensors", icon: Radar },
     ],
@@ -142,15 +138,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 )}
               >
                 Assessment
-              </Link>
-              <Link
-                href="/assistant"
-                className={cn(
-                  "rounded-xl px-3 py-1.5 text-xs font-semibold transition",
-                  pathname === "/assistant" ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"
-                )}
-              >
-                AI Assistant
               </Link>
             </nav>
 

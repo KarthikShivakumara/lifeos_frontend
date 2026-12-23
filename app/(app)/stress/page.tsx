@@ -499,7 +499,7 @@ export default function StressPage() {
             {/* Visual Trend Bars */}
             {trends && trends.data_points.length > 0 ? (
               <div className="space-y-4">
-                <div className="h-44 flex items-end gap-2 pt-6 pb-2 px-2 border-b border-slate-100 dark:border-slate-800 overflow-x-auto">
+                <div className="h-52 flex items-end gap-3 pt-4 pb-2 px-2 border-b border-slate-100 dark:border-slate-800 overflow-x-auto">
                   {trends.data_points.map((pt, idx) => {
                     const heightPct = Math.max(8, Math.min(100, pt.stress_index))
                     const barColor =
@@ -511,15 +511,18 @@ export default function StressPage() {
                         ? "bg-blue-500"
                         : "bg-emerald-500"
                     return (
-                      <div key={idx} className="flex-1 min-w-[36px] flex flex-col items-center gap-1.5 group">
-                        <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 opacity-0 group-hover:opacity-100 transition">
+                      <div key={idx} className="flex-1 min-w-[44px] h-full flex flex-col items-center justify-end gap-1.5 group">
+                        <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300">
                           {pt.stress_index.toFixed(0)}
                         </span>
-                        <div
-                          style={{ height: `${heightPct}%` }}
-                          className={`w-full rounded-t-lg ${barColor} transition-all duration-300 shadow-xs`}
-                        />
-                        <span className="text-[9px] font-medium text-slate-400 whitespace-nowrap">
+                        <div className="w-full max-w-[56px] flex-1 min-h-0 flex items-end">
+                          <div
+                            style={{ height: `${heightPct}%` }}
+                            className={`w-full rounded-t-lg ${barColor} transition-all duration-300 shadow-xs`}
+                            title={`${pt.date}: ${pt.stress_index.toFixed(1)} / 100 (${pt.stress_level})`}
+                          />
+                        </div>
+                        <span className="text-[10px] font-medium text-slate-400 whitespace-nowrap">
                           {pt.date}
                         </span>
                       </div>
