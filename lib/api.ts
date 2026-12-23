@@ -46,6 +46,21 @@ async function apiFetch<T>(path: string, options: ApiOptions = {}): Promise<T> {
   }
   const response = await fetch(apiUrl(path), { ...options, headers, cache: "no-store" })
   if (!response.ok) {
+    if (
+      response.status === 401 &&
+      token &&
+      !path.startsWith("/auth/login") &&
+      !path.startsWith("/auth/register") &&
+      !path.startsWith("/auth/forgot-password")
+    ) {
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("lifeos_token")
+        if (!window.location.pathname.startsWith("/login") && !window.location.pathname.startsWith("/register")) {
+          window.location.href = "/login?expired=1"
+        }
+      }
+      throw new Error("Session expired or invalid. Please sign in again.")
+    }
     const text = await response.text()
     throw new Error(text || response.statusText)
   }

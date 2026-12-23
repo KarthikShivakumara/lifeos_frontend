@@ -313,10 +313,10 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
       setStatus("Step 3/5: Computing SHAP feature attributions across disease models...")
 
       const [heartExplainRes, diabetesExplainRes, htnExplainRes, obesityExplainRes, strokeExplainRes, ckdExplainRes] = await Promise.allSettled([
-        heartPred ? heartApi.explain(heartPayload, token) : Promise.reject("Skipped"),
-        diabetesPred ? diabetesApi.explain(diabetesPayload, token) : Promise.reject("Skipped"),
-        htnPred ? hypertensionApi.explain(htnPayload, token) : Promise.reject("Skipped"),
-        obesityPred ? obesityApi.explain(obesityPayload, token) : Promise.reject("Skipped"),
+        heartPred ? heartApi.explain(heartPayload, authToken) : Promise.reject("Skipped"),
+        diabetesPred ? diabetesApi.explain(diabetesPayload, authToken) : Promise.reject("Skipped"),
+        htnPred ? hypertensionApi.explain(htnPayload, authToken) : Promise.reject("Skipped"),
+        obesityPred ? obesityApi.explain(obesityPayload, authToken) : Promise.reject("Skipped"),
         strokePred ? explainStroke(strokePayload) : Promise.reject("Skipped"),
         ckdPred ? explainCKD(ckdPayload) : Promise.reject("Skipped"),
       ])
@@ -406,7 +406,7 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
 
       let fusionResult: RiskFusionResult | null = null
       try {
-        fusionResult = await riskFusionApi.fuse(fusionPayload, token)
+        fusionResult = await riskFusionApi.fuse(fusionPayload, authToken)
         localStorage.setItem("lifeos_risk_fusion_result", JSON.stringify(fusionResult))
       } catch (err) {
         console.warn("Risk Fusion API warning:", err)
@@ -425,7 +425,7 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
 
       let recResult: RecommendationEngineResponse | null = null
       try {
-        recResult = await recommendationEngineApi.generate(recPayload, token)
+        recResult = await recommendationEngineApi.generate(recPayload, authToken)
         localStorage.setItem("lifeos_recommendations_result", JSON.stringify(recResult))
       } catch (err) {
         console.warn("Recommendation API warning:", err)
@@ -492,14 +492,18 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
       }
 
       try {
-        await historyApi.create(newSnapshot, token)
-        await notificationsApi.generate(token).catch((err) => console.warn("Notification warning:", err))
+        await historyApi.create(newSnapshot, authToken)
+        await notificationsApi.generate(authToken).catch((err) => console.warn("Notification warning:", err))
         
         sendDevicePushNotification({
           title: "LifeOS Health Assessment Complete 🏥",
           body: `Multi-model analysis completed. Composite Risk: ${fusionResult?.overall_risk_level?.toUpperCase() || "EVALUATED"}. Tap to review recommendations.`,
         })
-      } catch (err) {
+      } catch (err: any) {
+        const msg = String(err?.message || "")
+        if (msg.includes("Session expired") || !localStorage.getItem("lifeos_token")) {
+          throw err
+        }
         console.warn("History API warning:", err)
       }
 
