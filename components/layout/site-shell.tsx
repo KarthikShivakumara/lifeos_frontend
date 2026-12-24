@@ -42,15 +42,15 @@ const navGroups: NavGroup[] = [
     ],
   },
   {
-    group: "Clinical Records",
+    group: "Health Records",
     items: [
       { href: "/history", label: "History & Trends", icon: History },
-      { href: "/reports", label: "Reports & Audits", icon: FileText },
-      { href: "/notifications", label: "Alerts", icon: Bell },
+      { href: "/reports", label: "Reports", icon: FileText },
+      { href: "/notifications", label: "Notifications", icon: Bell },
     ],
   },
   {
-    group: "Wellness Labs",
+    group: "Wellness",
     items: [
       { href: "/nutrition", label: "Nutrition", icon: Utensils },
       { href: "/activity", label: "Activity", icon: Activity },
@@ -59,32 +59,26 @@ const navGroups: NavGroup[] = [
     ],
   },
   {
-    group: "Devices & System",
+    group: "Account & Devices",
     items: [
-      { href: "/sensors", label: "Smartwatch & IoT", icon: Radar },
+      { href: "/sensors", label: "Smartwatch", icon: Radar },
       { href: "/settings", label: "Settings", icon: Settings },
-      { href: "/admin", label: "Admin", icon: ShieldCheck },
     ],
   },
 ]
 
 const PAGE_TITLES: Record<string, string> = {
-  "/dashboard": "Clinical Dashboard",
-  "/assessments/new": "Health Risk Assessment",
+  "/dashboard": "Health Dashboard",
+  "/assessments/new": "Health Assessment",
   "/history": "Assessment History",
-  "/notifications": "Alerts & Reminders",
-  "/nutrition": "Nutrition Intelligence",
-  "/activity": "Physical Activity & Calorie Lab",
-  "/sleep": "Sleep Architecture",
-  "/stress": "Stress Wellness Intelligence",
-  "/reports": "Reports & Audits",
-  "/reports/demo-lab": "7-Day Simulation Lab",
-  "/reports/models": "Model Performance Audits",
-  "/reports/datasets": "Dataset Specifications",
-  "/reports/system": "System Verification",
-  "/sensors": "Smartwatch & IoT Telemetry",
+  "/notifications": "Notifications",
+  "/nutrition": "Nutrition & Meals",
+  "/activity": "Activity & Calories",
+  "/sleep": "Sleep & Recovery",
+  "/stress": "Stress & Recovery",
+  "/reports": "Health Reports",
+  "/sensors": "Smartwatch Sync",
   "/settings": "Settings",
-  "/admin": "System Administration",
 }
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
@@ -111,7 +105,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   const pageTitle =
     PAGE_TITLES[pathname] ||
-    (pathname?.startsWith("/history/") ? "Snapshot Detail" : "LifeOS Platform")
+    (pathname?.startsWith("/history/") ? "Assessment Summary" : "LifeOS")
 
   const isNavItemActive = (href: string) =>
     pathname === href || (href !== "/dashboard" && pathname?.startsWith(`${href}/`))
@@ -184,15 +178,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto grid max-w-[1440px] gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[236px_1fr] lg:px-8">
         {/* Desktop Sidebar */}
         <aside className="hidden h-fit sticky top-22 space-y-5 rounded-2xl border border-slate-200 bg-white p-3.5 lg:block">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Screening Engine</span>
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            </div>
-            <div className="mt-1 text-xs font-semibold text-slate-900">6 Models Operational</div>
-            <div className="text-[11px] text-slate-500">Heart · DM · HTN · Obesity · Stroke · CKD</div>
-          </div>
-
           <nav className="space-y-4">
             {navGroups.map((group) => (
               <div key={group.group} className="space-y-0.5">
@@ -236,7 +221,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
           <div className="border-t border-slate-100 pt-3 px-1">
             <p className="text-[10px] leading-relaxed text-slate-400">
-              Decision-support screening indicators only. Not a clinical diagnosis.
+              For preventive wellness tracking only. Consult a clinician for medical diagnosis.
             </p>
           </div>
         </aside>

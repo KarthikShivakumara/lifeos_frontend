@@ -231,17 +231,17 @@ export default function DashboardPage() {
             <div className="flex items-center gap-2">
               <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
               <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                Preventive Health Intelligence
+                Personal Health Overview
               </span>
               {lastUpdatedTime && (
                 <span className="text-xs text-slate-400">· Updated {lastUpdatedTime}</span>
               )}
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-              Integrated Clinical Risk & Explainability Dashboard
+              Health Dashboard
             </h1>
             <p className="text-xs text-slate-500 max-w-2xl leading-relaxed">
-              Screening 6 validated clinical risk models (Heart, Diabetes, Hypertension, Obesity, Stroke, CKD) using TreeSHAP attributions & Risk Fusion.
+              Your preventive health screening summary, key risk factors, and daily wellness status.
             </p>
           </div>
 
@@ -272,7 +272,7 @@ export default function DashboardPage() {
             <div className="max-w-md mx-auto space-y-1.5">
               <h2 className="text-lg font-bold text-slate-900">Welcome to LifeOS Health Screening</h2>
               <p className="text-xs text-slate-500 leading-relaxed">
-                No health assessment completed yet. Complete your first clinical health assessment to generate your personalized multi-disease risk screening, TreeSHAP explainability attributions, and lifestyle recommendations.
+                No health assessment completed yet. Complete your first health assessment to generate your personalized screening summary, key risk factors, and daily action steps.
               </p>
             </div>
             <div className="pt-1">
@@ -287,31 +287,31 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* Quick System Summary Pills */}
+        {/* Quick Summary Strip */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-xs">
-            <div className="text-[11px] font-medium text-slate-500">Clinical Screening</div>
-            <div className="mt-1 text-lg font-bold text-slate-900">6 Verticals</div>
+            <div className="text-[11px] font-medium text-slate-500">Conditions Screened</div>
+            <div className="mt-1 text-lg font-bold text-slate-900">6 Conditions</div>
             <div className="text-[10px] text-slate-400">Heart, Diabetes, HTN, Obesity, Stroke, CKD</div>
           </div>
           <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-xs">
-            <div className="text-[11px] font-medium text-slate-500">Wellness Signals</div>
-            <div className="mt-1 text-lg font-bold text-slate-900">3 Subsystems</div>
-            <div className="text-[10px] text-slate-400">Sleep, Physical Activity, USDA Nutrition</div>
+            <div className="text-[11px] font-medium text-slate-500">Daily Wellness</div>
+            <div className="mt-1 text-lg font-bold text-slate-900">4 Areas</div>
+            <div className="text-[10px] text-slate-400">Sleep, Activity, Nutrition, Stress</div>
           </div>
           <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-xs">
-            <div className="text-[11px] font-medium text-slate-500">Risk Fusion</div>
-            <div className="mt-1 text-lg font-bold text-brand-700 capitalize">
-              {fusionResult ? `${fusionResult.overall_risk_level.replace("_", " ")} (${fusionResult.overall_risk_percentage.toFixed(1)}%)` : "Evaluated"}
+            <div className="text-[11px] font-medium text-slate-500">Overall Risk</div>
+            <div className="mt-1 text-lg font-bold text-brand-700 capitalize tabular-nums">
+              {fusionResult ? `${fusionResult.overall_risk_level.replace("_", " ")} (${fusionResult.overall_risk_percentage.toFixed(1)}%)` : "Ready"}
             </div>
-            <div className="text-[10px] text-slate-400">Composite Screening Index</div>
+            <div className="text-[10px] text-slate-400">Combined screening estimate</div>
           </div>
           <div className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-xs">
-            <div className="text-[11px] font-medium text-slate-500">Recommendations</div>
+            <div className="text-[11px] font-medium text-slate-500">Action Plan</div>
             <div className="mt-1 text-lg font-bold text-slate-900">
-              {recommendationResult ? `${recommendationResult.total_count} Actions` : "Active"}
+              {recommendationResult ? `${recommendationResult.total_count} Steps` : "Personalized"}
             </div>
-            <div className="text-[10px] text-slate-400">Priority-Graded Guidance</div>
+            <div className="text-[10px] text-slate-400">Tailored next actions</div>
           </div>
         </div>
 
@@ -345,30 +345,30 @@ export default function DashboardPage() {
                 </div>
                 <p className="text-sm font-bold text-slate-900 leading-snug">
                   {fusionResult?.high_priority_alert ||
-                    "Attention: Although the overall composite screening risk is low or moderate, one or more individual disease models produced elevated risk indicators. Disease-specific indicators require direct attention."}
+                    "Attention: One or more individual health areas show elevated risk indicators requiring closer follow-up."}
                 </p>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Composite risk aggregation mathematically averages multi-system probabilities across all models and does <strong className="font-semibold text-slate-900">NOT</strong> mask, cancel, or diminish a high-risk condition. Review the disease-specific cards, SHAP factor attributions, and clinical recommendations below.
+                  Review the highlighted conditions, key contributing factors, and personalized action steps below.
                 </p>
               </div>
             </div>
           </div>
         )}
 
-        {/* Layer A — Clinical Disease Risk Screening (6 Verticals) */}
+        {/* Preventive Health Screening (6 Conditions) */}
         <div className="space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <div>
               <h2 className="text-base font-bold tracking-tight text-slate-900">
-                Layer A — Clinical Disease Risk Screening (6 Verticals)
+                Preventive Health Screening
               </h2>
               <p className="text-xs text-slate-500">
-                Model-generated screening indicators generated by validated ML disease models.
+                Estimated risk across six health areas based on your latest assessment.
               </p>
             </div>
             <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">
               <Info className="h-3 w-3 text-slate-400" />
-              Not a medical diagnosis
+              Informational screening only
             </span>
           </div>
 
@@ -382,7 +382,7 @@ export default function DashboardPage() {
                   </div>
                   <div>
                     <div className="text-xs font-bold text-slate-900">Heart Disease</div>
-                    <div className="text-[10px] text-slate-400 font-mono">XGBoost @ 0.40</div>
+                    <div className="text-[11px] text-slate-400">Cardiovascular health</div>
                   </div>
                 </div>
                 {heartPred && (
@@ -393,7 +393,7 @@ export default function DashboardPage() {
                 )}
               </div>
               <div className="flex items-baseline justify-between pt-1">
-                <div className="text-3xl font-extrabold tracking-tight text-slate-900">
+                <div className="text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
                   {heartPred ? `${(heartPred.risk_score * 100).toFixed(1)}%` : "Pending"}
                 </div>
                 <button
@@ -414,7 +414,7 @@ export default function DashboardPage() {
                   </div>
                   <div>
                     <div className="text-xs font-bold text-slate-900">Diabetes Mellitus</div>
-                    <div className="text-[10px] text-slate-400 font-mono">LightGBM @ 0.70</div>
+                    <div className="text-[11px] text-slate-400">Metabolic &amp; glucose health</div>
                   </div>
                 </div>
                 {diabetesPred && (
@@ -425,7 +425,7 @@ export default function DashboardPage() {
                 )}
               </div>
               <div className="flex items-baseline justify-between pt-1">
-                <div className="text-3xl font-extrabold tracking-tight text-slate-900">
+                <div className="text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
                   {diabetesPred ? `${(diabetesPred.risk_score * 100).toFixed(1)}%` : "Pending"}
                 </div>
                 <button
@@ -446,7 +446,7 @@ export default function DashboardPage() {
                   </div>
                   <div>
                     <div className="text-xs font-bold text-slate-900">Hypertension</div>
-                    <div className="text-[10px] text-slate-400 font-mono">XGBoost @ 0.60</div>
+                    <div className="text-[11px] text-slate-400">Blood pressure screening</div>
                   </div>
                 </div>
                 {htnPred && (
@@ -457,7 +457,7 @@ export default function DashboardPage() {
                 )}
               </div>
               <div className="flex items-baseline justify-between pt-1">
-                <div className="text-3xl font-extrabold tracking-tight text-slate-900">
+                <div className="text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
                   {htnPred ? `${(htnPred.risk_score * 100).toFixed(1)}%` : "Pending"}
                 </div>
                 <button
@@ -477,8 +477,8 @@ export default function DashboardPage() {
                     <Scale className="h-4 w-4" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-slate-900">Obesity (Lifestyle)</div>
-                    <div className="text-[10px] text-slate-400 font-mono">LightGBM @ 0.50</div>
+                    <div className="text-xs font-bold text-slate-900">Obesity Risk</div>
+                    <div className="text-[11px] text-slate-400">Weight &amp; lifestyle</div>
                   </div>
                 </div>
                 {obesityPred && (
@@ -489,7 +489,7 @@ export default function DashboardPage() {
                 )}
               </div>
               <div className="flex items-baseline justify-between pt-1">
-                <div className="text-3xl font-extrabold tracking-tight text-slate-900">
+                <div className="text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
                   {obesityPred ? `${(obesityPred.risk_score * 100).toFixed(1)}%` : "Pending"}
                 </div>
                 <button
@@ -510,7 +510,7 @@ export default function DashboardPage() {
                   </div>
                   <div>
                     <div className="text-xs font-bold text-slate-900">Stroke Risk</div>
-                    <div className="text-[10px] text-slate-400 font-mono">LightGBM @ 0.50</div>
+                    <div className="text-[11px] text-slate-400">Cerebrovascular health</div>
                   </div>
                 </div>
                 {strokePred && (
@@ -521,7 +521,7 @@ export default function DashboardPage() {
                 )}
               </div>
               <div className="flex items-baseline justify-between pt-1">
-                <div className="text-3xl font-extrabold tracking-tight text-slate-900">
+                <div className="text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
                   {strokePred ? `${(strokePred.risk_score * 100).toFixed(1)}%` : "Pending"}
                 </div>
                 <button
@@ -542,7 +542,7 @@ export default function DashboardPage() {
                   </div>
                   <div>
                     <div className="text-xs font-bold text-slate-900">Chronic Kidney Disease</div>
-                    <div className="text-[10px] text-slate-400 font-mono">XGBoost @ 0.33</div>
+                    <div className="text-[11px] text-slate-400">Renal function</div>
                   </div>
                 </div>
                 {ckdPred && (
@@ -552,7 +552,7 @@ export default function DashboardPage() {
                         ? "bg-emerald-50 text-emerald-700 border-emerald-200" 
                         : "bg-amber-50 text-amber-700 border-amber-200"
                     }`}>
-                      {ckdPred.is_lab_enhanced ? "Lab-Enhanced" : "Baseline (Vitals)"}
+                      {ckdPred.is_lab_enhanced ? "With Labs" : "Vitals Only"}
                     </span>
                     <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${getRiskBadge(ckdPred.risk_level).bg}`}>
                       <span className={`h-1.5 w-1.5 rounded-full ${getRiskBadge(ckdPred.risk_level).dot}`} />
@@ -563,16 +563,9 @@ export default function DashboardPage() {
               </div>
               <div className="flex items-baseline justify-between pt-1">
                 <div>
-                  <div className="text-3xl font-extrabold tracking-tight text-slate-900">
+                  <div className="text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
                     {ckdPred ? `${(ckdPred.risk_score * 100).toFixed(1)}%` : "Pending"}
                   </div>
-                  {ckdPred && (
-                    <div className="text-[10px] text-slate-400 mt-0.5">
-                      {ckdPred.is_lab_enhanced
-                        ? "Individualized lab-enhanced renal indicator"
-                        : "Limited screening indicator (available vitals only)"}
-                    </div>
-                  )}
                 </div>
                 <button
                   onClick={() => router.push("/assessments/new")}
@@ -585,212 +578,108 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Risk Fusion Summary Card */}
+        {/* Overall Risk Summary Card */}
         {fusionResult && (
           <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
                 <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                   <ShieldAlert className="h-5 w-5 text-brand-600" />
-                  Risk Fusion Composite Screening Summary
+                  Overall Risk Summary
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Mathematically grounded, transparent risk aggregation across calibrated Layer A clinical disease models.
+                  Combined overview ranked from highest to lowest estimated priority.
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className={`rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wider ${getRiskBadge(fusionResult.overall_risk_level).bg}`}>
-                  {fusionResult.overall_risk_level.replace("_", " ")} Risk ({fusionResult.overall_risk_percentage.toFixed(1)}%)
+                  {fusionResult.overall_risk_level.replace("_", " ")} ({fusionResult.overall_risk_percentage.toFixed(1)}%)
                 </span>
-                <span className="rounded-full bg-slate-100 text-slate-700 px-3 py-1 text-xs font-bold font-mono">
-                  {fusionResult.evaluated_models_ratio || `${fusionResult.available_diseases_count} / 6`} Models
+                <span className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
+                  ckdPred?.is_lab_enhanced
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                    : "bg-slate-50 text-slate-600 border-slate-200"
+                }`}>
+                  {ckdPred?.is_lab_enhanced ? "Includes Lab Panel" : "Vitals & Lifestyle Estimate"}
                 </span>
-              </div>
-            </div>
-
-            {/* Data Completeness & Clinical Screening Mode Strip */}
-            <div className="rounded-xl border border-indigo-100 bg-indigo-50/40 p-4 space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-indigo-100/60 pb-2">
-                <div className="flex items-center gap-2">
-                  <Activity className="h-4 w-4 text-brand-600" />
-                  <span className="text-xs font-bold text-slate-900">Assessment Data Completeness & Mode Status</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="rounded-md bg-white border border-indigo-200 px-2 py-0.5 text-[11px] font-bold text-indigo-700">
-                    Completeness: {ckdPred?.is_lab_enhanced ? "94%" : "82%"}
-                  </span>
-                  <span className={`rounded-md border px-2 py-0.5 text-[11px] font-bold ${
-                    ckdPred?.is_lab_enhanced
-                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                      : "bg-amber-50 text-amber-700 border-amber-200"
-                  }`}>
-                    {ckdPred?.is_lab_enhanced ? "Mode B: Laboratory-Enhanced" : "Mode A: Vitals-Only Baseline"}
-                  </span>
-                </div>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-4 text-xs">
-                <div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Required Clinical Inputs</div>
-                  <div className="font-bold text-slate-900 mt-0.5 flex items-center gap-1">
-                    <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
-                    100% Complete
-                  </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">Demographics, BP, BMI, Lifestyle</div>
-                </div>
-
-                <div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Optional Lab Biomarkers</div>
-                  <div className="font-bold text-slate-900 mt-0.5 flex items-center gap-1">
-                    <span className={`flex h-2 w-2 rounded-full ${ckdPred?.is_lab_enhanced ? "bg-emerald-500" : "bg-amber-500"}`} />
-                    {ckdPred?.is_lab_enhanced ? "100% Provided" : "40% (Vitals-only)"}
-                  </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">
-                    {ckdPred?.is_lab_enhanced ? "Creatinine, Urea, Albumin" : "Renal panel not supplied"}
-                  </div>
-                </div>
-
-                <div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Models Evaluated</div>
-                  <div className="font-bold text-slate-900 mt-0.5 font-mono">
-                    {fusionResult.evaluated_models_ratio || "6 / 6"}
-                  </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">100% vertical model execution</div>
-                </div>
-
-                <div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">CKD Operational Mode</div>
-                  <div className="font-bold text-slate-900 mt-0.5">
-                    {ckdPred?.is_lab_enhanced ? "Laboratory-Enhanced" : "Baseline (Vitals-Only)"}
-                  </div>
-                  <div className="text-[10px] text-slate-500 mt-0.5">
-                    {ckdPred?.is_lab_enhanced ? "Serum & urine biomarkers active" : "Non-invasive proxy screening"}
-                  </div>
-                </div>
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-4">
-                <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Overall Composite Risk</div>
+                <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Overall Risk Score</div>
                 <div className="text-3xl font-extrabold tracking-tight text-slate-900 mt-1 tabular-nums">
                   {fusionResult.overall_risk_percentage.toFixed(1)}%
                 </div>
-                <div className="text-[11px] text-slate-400 mt-1">Weighted Multi-System Screening Index</div>
+                <div className="text-[11px] text-slate-400 mt-1">Average across screened conditions</div>
               </div>
 
               <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-4">
-                <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Top Priority Disease</div>
+                <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Top Priority Area</div>
                 <div className="text-2xl font-bold tracking-tight text-rose-600 mt-1">
                   {fusionResult.top_priority_display_name}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-1 tabular-nums">
-                  Individual Score: {(fusionResult.top_priority_score * 100).toFixed(1)}%
+                  Estimated Risk: {(fusionResult.top_priority_score * 100).toFixed(1)}%
                 </div>
               </div>
 
               <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-4">
-                <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Evaluated Disease Models</div>
+                <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Conditions Screened</div>
                 <div className="text-3xl font-extrabold tracking-tight text-slate-900 mt-1 tabular-nums">
                   {fusionResult.evaluated_models_ratio || `${fusionResult.available_diseases_count} / 6`}
                 </div>
-                <div className="text-[11px] text-slate-400 mt-1">Heart, Diabetes, HTN, Obesity, Stroke, CKD</div>
+                <div className="text-[11px] text-slate-400 mt-1">Active health checks included</div>
               </div>
             </div>
 
-            {/* Disease-Specific Screening Indicators Table */}
+            {/* Condition Priority Ranking Table */}
             <div className="space-y-2">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                  Disease-Specific Screening Indicators & Fusion Weights
-                </div>
-                <span className="text-[10px] text-slate-400">
-                  Nominal Weight: w_i = 0.25 | Normalized Weight: W_i = 16.67%
-                </span>
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                Condition Risk Breakdown
               </div>
 
               <div className="overflow-x-auto rounded-xl border border-slate-100">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50/80 text-slate-500 border-b border-slate-100 text-[11px]">
                     <tr>
-                      <th className="px-3.5 py-2.5 font-bold">Rank & Condition</th>
-                      <th className="px-3.5 py-2.5 font-bold">Model & Operating Threshold</th>
-                      <th className="px-3.5 py-2.5 font-bold text-right">Individual Risk (%)</th>
-                      <th className="px-3.5 py-2.5 font-bold text-center">Screening Tier</th>
-                      <th className="px-3.5 py-2.5 font-bold text-right">Nominal Weight</th>
-                      <th className="px-3.5 py-2.5 font-bold text-right">Normalized Weight</th>
-                      <th className="px-3.5 py-2.5 font-bold text-right">Weighted Contribution</th>
-                      <th className="px-3.5 py-2.5 font-bold text-right">Share of Composite</th>
-                      <th className="px-3.5 py-2.5 font-bold text-center">Status</th>
+                      <th className="px-3.5 py-2.5 font-bold">Priority &amp; Condition</th>
+                      <th className="px-3.5 py-2.5 font-bold text-right">Estimated Risk</th>
+                      <th className="px-3.5 py-2.5 font-bold text-center">Risk Level</th>
+                      <th className="px-3.5 py-2.5 font-bold text-right">Action</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 bg-white">
-                    {(fusionResult.disease_ranking || []).map((item) => {
-                      const shareOfComposite = fusionResult.overall_risk_percentage > 0
-                        ? (((item.weighted_contribution_percentage ?? (item.risk_percentage * (item.normalized_weight ?? 0.25))) / fusionResult.overall_risk_percentage) * 100).toFixed(1)
-                        : "0.0"
-
-                      return (
-                        <tr key={item.disease} className="hover:bg-slate-50/50 transition">
-                          <td className="px-3.5 py-2.5 font-semibold text-slate-900 flex items-center gap-2">
-                            <span className="font-mono text-slate-400 font-bold">#{item.rank}</span>
-                            <span>{item.display_name}</span>
-                          </td>
-                          <td className="px-3.5 py-2.5 font-mono text-[11px] text-slate-500">
-                            {item.model} (τ = {item.threshold.toFixed(2)})
-                          </td>
-                          <td className="px-3.5 py-2.5 text-right font-extrabold text-slate-900">
-                            {item.risk_percentage.toFixed(1)}%
-                          </td>
-                          <td className="px-3.5 py-2.5 text-center">
-                            <span className={`inline-block rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase ${getRiskBadge(item.risk_level).bg}`}>
-                              {item.risk_level.replace("_", " ")}
-                            </span>
-                          </td>
-                          <td className="px-3.5 py-2.5 text-right font-mono text-slate-600">
-                            {item.weight ? item.weight.toFixed(2) : "0.25"}
-                          </td>
-                          <td className="px-3.5 py-2.5 text-right font-mono text-slate-600">
-                            {((item.normalized_weight || (1 / 6)) * 100).toFixed(2)}%
-                          </td>
-                          <td className="px-3.5 py-2.5 text-right font-mono font-bold text-brand-700">
-                            {item.weighted_contribution_percentage !== undefined ? `${item.weighted_contribution_percentage.toFixed(2)}%` : `${(item.risk_percentage * (item.normalized_weight || 0.25)).toFixed(2)}%`}
-                          </td>
-                          <td className="px-3.5 py-2.5 text-right font-mono font-extrabold text-indigo-700">
-                            {shareOfComposite}%
-                          </td>
-                          <td className="px-3.5 py-2.5 text-center">
-                            <span className="rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold">
-                              Executed
-                            </span>
-                          </td>
-                        </tr>
-                      )
-                    })}
+                    {(fusionResult.disease_ranking || []).map((item) => (
+                      <tr key={item.disease} className="hover:bg-slate-50/50 transition">
+                        <td className="px-3.5 py-2.5 font-semibold text-slate-900 flex items-center gap-2">
+                          <span className="font-mono text-slate-400 font-bold">#{item.rank}</span>
+                          <span>{item.display_name}</span>
+                        </td>
+                        <td className="px-3.5 py-2.5 text-right font-extrabold text-slate-900 tabular-nums">
+                          {item.risk_percentage.toFixed(1)}%
+                        </td>
+                        <td className="px-3.5 py-2.5 text-center">
+                          <span className={`inline-block rounded-md px-2 py-0.5 text-[10px] font-extrabold uppercase ${getRiskBadge(item.risk_level).bg}`}>
+                            {item.risk_level.replace("_", " ")}
+                          </span>
+                        </td>
+                        <td className="px-3.5 py-2.5 text-right">
+                          <button
+                            onClick={() => setSelectedExplainModel(item.disease)}
+                            className="text-[11px] font-semibold text-brand-600 hover:underline"
+                          >
+                            View Factors
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
 
-              <p className="text-[11px] text-slate-500 italic pt-1">
-                * Share of composite reflects each condition's percentage contribution to the final composite score (e.g., Heart Disease contributes {
-                  fusionResult.overall_risk_percentage > 0
-                    ? `${((((fusionResult.disease_ranking || []).find(r => r.disease === "heart")?.weighted_contribution_percentage ?? 0) / fusionResult.overall_risk_percentage) * 100).toFixed(1)}%`
-                    : "0.0%"
-                } of the current composite risk score), rather than its nominal fusion weight (w_i = 0.25).
-              </p>
-            </div>
-
-            {/* Fusion Formula & Transparent Methodology */}
-            <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-4 space-y-2 text-xs">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-700">Risk Fusion Mathematical Specification:</span>
-                <span className="font-mono text-[11px] text-slate-500">R_fusion = Σ(w_i · R_i) / Σw_i</span>
-              </div>
-              <p className="text-slate-500 leading-relaxed">
-                The composite risk score is calculated as the normalized weighted sum of individual disease model outputs. When all 6 clinical disease models are evaluated, each model contributes with equal nominal weight (w_i = 0.25), yielding normalized weights W_i = 1/6 (16.67%).
-              </p>
               {fusionResult.high_priority_alert && (
-                <div className="pt-2 border-t border-slate-200/60 text-rose-700 font-semibold flex items-center gap-1.5">
+                <div className="rounded-xl border border-rose-200 bg-rose-50/60 p-3 text-xs text-rose-700 font-semibold flex items-center gap-2">
                   <AlertTriangle className="h-4 w-4 shrink-0" />
                   <span>{fusionResult.high_priority_alert}</span>
                 </div>
@@ -799,68 +688,14 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* LifeOS Project Risk Classification Standards & Model Limitations */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                <ShieldAlert className="h-4 w-4 text-slate-500" />
-                LifeOS Project Risk Classification Standards & Non-Diagnostic Notice
-              </h4>
-              <p className="text-[11px] text-slate-500 mt-0.5">
-                Authoritative clinical screening thresholds and governance constraints.
-              </p>
-            </div>
-            <span className="rounded-md bg-amber-50 border border-amber-200 px-2.5 py-1 text-[10px] font-bold text-amber-800">
-              Non-Diagnostic Screening Tool
-            </span>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-4 text-xs">
-            <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3">
-              <div className="font-bold text-emerald-800 text-xs">Low Risk Tier</div>
-              <div className="font-mono text-[11px] text-emerald-700 font-bold mt-0.5">[0.00, 0.30)</div>
-              <div className="text-[11px] text-slate-600 mt-1">Health maintenance & continuous preventive monitoring.</div>
-            </div>
-            <div className="rounded-xl border border-amber-100 bg-amber-50/50 p-3">
-              <div className="font-bold text-amber-800 text-xs">Moderate Risk Tier</div>
-              <div className="font-mono text-[11px] text-amber-700 font-bold mt-0.5">[0.30, 0.60)</div>
-              <div className="text-[11px] text-slate-600 mt-1">Proactive lifestyle intervention & periodic screening review.</div>
-            </div>
-            <div className="rounded-xl border border-orange-100 bg-orange-50/50 p-3">
-              <div className="font-bold text-orange-800 text-xs">High Risk Tier</div>
-              <div className="font-mono text-[11px] text-orange-700 font-bold mt-0.5">[0.60, 0.80)</div>
-              <div className="text-[11px] text-slate-600 mt-1">Direct clinical consultation recommended; targeted mitigation.</div>
-            </div>
-            <div className="rounded-xl border border-rose-100 bg-rose-50/50 p-3">
-              <div className="font-bold text-rose-800 text-xs">Very High Risk Tier</div>
-              <div className="font-mono text-[11px] text-rose-700 font-bold mt-0.5">[0.80, 1.00]</div>
-              <div className="text-[11px] text-slate-600 mt-1">Critical screening indicator; comprehensive medical workup required.</div>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 text-[11px] text-slate-600 space-y-1.5">
-            <div className="font-bold text-slate-800 flex items-center gap-1.5">
-              <Info className="h-3.5 w-3.5 text-slate-500" />
-              Model Limitations & Non-Diagnostic Disclaimer
-            </div>
-            <p className="leading-relaxed">
-              LifeOS risk scores and priority rankings are project-level screening estimates derived from individual machine-learning models (XGBoost and LightGBM) trained on historical epidemiological cohort datasets. They do not constitute a clinical medical diagnosis or treatment directive.
-            </p>
-            <p className="leading-relaxed text-slate-500">
-              Estimated probabilities are strictly dependent on the accuracy and completeness of supplied self-reported and laboratory inputs. Confirmatory laboratory testing and formal consultation with a licensed healthcare provider are required before making clinical or medical decisions.
-            </p>
-          </div>
-        </div>
-
-        {/* Layer B — Wellness Intelligence (4 Subsystems) */}
+        {/* Daily Wellness */}
         <div className="space-y-3">
           <div>
             <h2 className="text-base font-bold tracking-tight text-slate-900">
-              Layer B — 4 Wellness & Lifestyle Subsystems
+              Daily Wellness
             </h2>
             <p className="text-xs text-slate-500">
-              Non-diagnostic lifestyle signals derived from reported daily habits: Sleep, Physical Activity, Nutrition, and Stress.
+              Track sleep, physical activity, nutrition, and daily stress levels.
             </p>
           </div>
 
@@ -873,18 +708,17 @@ export default function DashboardPage() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-xs font-bold text-indigo-900">
                   <Moon className="h-4 w-4 text-indigo-600" />
-                  <span>Sleep Intelligence</span>
+                  <span>Sleep</span>
                 </div>
                 <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${sleepStatus.color}`}>
                   {sleepStatus.label}
                 </span>
               </div>
-              <div className="text-2xl font-extrabold text-slate-900 pt-1">
+              <div className="text-2xl font-extrabold text-slate-900 pt-1 tabular-nums">
                 {rawSleep} hrs
               </div>
-              <div className="text-[11px] text-slate-500 flex items-center justify-between pt-1 border-t border-slate-100">
-                <span className="text-indigo-600 font-semibold hover:underline">Open Sleep Lab →</span>
-                <span className="text-[10px] text-slate-400">Non-diagnostic</span>
+              <div className="text-[11px] text-indigo-600 font-semibold pt-1 border-t border-slate-100">
+                Manage Sleep →
               </div>
             </div>
 
@@ -905,9 +739,8 @@ export default function DashboardPage() {
               <div className="text-2xl font-extrabold text-slate-900 pt-1">
                 {activityLevelText}
               </div>
-              <div className="text-[11px] text-slate-500 flex items-center justify-between pt-1 border-t border-slate-100">
-                <span className="text-sky-600 font-semibold hover:underline">Calorie & Steps Engine →</span>
-                <span className="text-[10px] text-slate-400">Non-diagnostic</span>
+              <div className="text-[11px] text-sky-600 font-semibold pt-1 border-t border-slate-100">
+                Log Activity &amp; Calories →
               </div>
             </div>
 
@@ -919,22 +752,18 @@ export default function DashboardPage() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
                   <Utensils className="h-4 w-4 text-emerald-600" />
-                  <span>Nutrition Intelligence</span>
+                  <span>Nutrition</span>
                 </div>
-                <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                  89k Foods
-                </span>
               </div>
               <div className="text-2xl font-extrabold text-slate-900 pt-1 capitalize">
                 {String(latestInput?.diet_quality ?? heartResult?.rawInput?.diet_quality ?? "Good Quality")}
               </div>
-              <div className="text-[11px] text-slate-500 flex items-center justify-between pt-1 border-t border-slate-100">
-                <span className="text-emerald-600 font-semibold hover:underline">Open Meal Diary →</span>
-                <span className="text-[10px] text-slate-400">Non-diagnostic</span>
+              <div className="text-[11px] text-emerald-600 font-semibold pt-1 border-t border-slate-100">
+                Open Food Diary →
               </div>
             </div>
 
-            {/* Stress Intelligence Card */}
+            {/* Stress Card */}
             <div
               onClick={() => router.push("/stress")}
               className="rounded-2xl border border-slate-200 bg-white p-4 space-y-2 shadow-xs hover:border-purple-400 cursor-pointer transition"
@@ -942,7 +771,7 @@ export default function DashboardPage() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-xs font-bold text-purple-900">
                   <Brain className="h-4 w-4 text-purple-600" />
-                  <span>Stress Intelligence</span>
+                  <span>Stress</span>
                 </div>
                 <span
                   className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${
@@ -957,115 +786,91 @@ export default function DashboardPage() {
                 >
                   {stressStatus?.current_level
                     ? `${stressStatus.current_level.toUpperCase()}`
-                    : "OPTIMAL / LOW"}
+                    : "LOW"}
                 </span>
               </div>
-              <div className="text-2xl font-extrabold text-slate-900 pt-1">
+              <div className="text-2xl font-extrabold text-slate-900 pt-1 tabular-nums">
                 {stressStatus?.current_index !== undefined && stressStatus?.current_index !== null
                   ? `${stressStatus.current_index.toFixed(1)} / 100`
                   : "Daily Check-in"}
               </div>
-              <div className="text-[11px] text-slate-500 flex items-center justify-between pt-1 border-t border-slate-100">
-                <span className="text-purple-600 font-semibold hover:underline">Open Stress Lab →</span>
-                <span className="text-[10px] text-slate-400">Non-diagnostic</span>
+              <div className="text-[11px] text-purple-600 font-semibold pt-1 border-t border-slate-100">
+                Open Stress Tracker →
               </div>
             </div>
           </div>
         </div>
 
 
-        {/* TreeSHAP Feature Attribution Insights (All 6 Disease Models) */}
+        {/* Key Risk Drivers */}
         <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div>
-              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <BarChart3 className="h-4 w-4 text-brand-600" />
-                TreeSHAP Feature Attribution Insights (All 6 Disease Models)
-              </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Quantitative Shapley feature attributions computed directly from the active machine learning model for your assessment inputs.
-              </p>
-            </div>
-            <span className="text-[10px] font-mono bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md font-bold">
-              TreeSHAP Additive Explanations
-            </span>
+          <div className="border-b border-slate-100 pb-3">
+            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <BarChart3 className="h-4 w-4 text-brand-600" />
+              Key Risk Drivers
+            </h3>
+            <p className="text-xs text-slate-500 mt-0.5">
+              See which measurements and habits contributed most to each screening result.
+            </p>
           </div>
 
-          {/* Model Selector Tabs */}
+          {/* Condition Selector Tabs */}
           <div className="flex flex-wrap gap-1.5 border-b border-slate-100 pb-3">
             {[
-              { id: "heart", name: "Heart Disease", icon: "❤️", model: "XGBoost", hasData: !!heartExplain?.top_contributors },
-              { id: "diabetes", name: "Diabetes", icon: "🩸", model: "LightGBM", hasData: !!diabetesExplain?.top_contributors },
-              { id: "hypertension", name: "Hypertension", icon: "🫀", model: "XGBoost", hasData: !!htnExplain?.top_contributors },
-              { id: "obesity", name: "Obesity", icon: "⚖️", model: "LightGBM", hasData: !!obesityExplain?.top_contributors },
-              { id: "stroke", name: "Stroke", icon: "🧠", model: "LightGBM", hasData: !!(strokeExplain?.top_contributors || strokeExplain?.top_contributions) },
-              { id: "ckd", name: "CKD", icon: "🧪", model: "XGBoost", hasData: !!(ckdExplain?.top_contributors || ckdExplain?.top_contributions) },
+              { id: "heart", name: "Heart Disease", hasData: !!heartExplain?.top_contributors },
+              { id: "diabetes", name: "Diabetes", hasData: !!diabetesExplain?.top_contributors },
+              { id: "hypertension", name: "Hypertension", hasData: !!htnExplain?.top_contributors },
+              { id: "obesity", name: "Obesity", hasData: !!obesityExplain?.top_contributors },
+              { id: "stroke", name: "Stroke", hasData: !!(strokeExplain?.top_contributors || strokeExplain?.top_contributions) },
+              { id: "ckd", name: "CKD", hasData: !!(ckdExplain?.top_contributors || ckdExplain?.top_contributions) },
             ].map((m) => (
               <button
                 key={m.id}
                 onClick={() => setSelectedExplainModel(m.id)}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                   selectedExplainModel === m.id
-                    ? "bg-brand-600 text-white shadow-xs"
+                    ? "bg-slate-900 text-white shadow-xs"
                     : "bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200/80"
                 }`}
               >
-                <span>{m.icon}</span>
                 <span>{m.name}</span>
-                <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded ${selectedExplainModel === m.id ? "bg-brand-700 text-white" : "bg-slate-200 text-slate-600"}`}>
-                  {m.model}
-                </span>
                 {m.hasData && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span className={`h-1.5 w-1.5 rounded-full ${selectedExplainModel === m.id ? "bg-emerald-400" : "bg-emerald-500"}`} />
                 )}
               </button>
             ))}
           </div>
 
-          {/* Active Model Explanation Card */}
+          {/* Active Condition Explanation Card */}
           {(() => {
             let activeExplain: any = null
             let activePred: any = null
-            let modelName = ""
-            let modelArch = ""
-            let defaultThreshold = 0.5
+            let conditionName = ""
 
             if (selectedExplainModel === "heart") {
               activeExplain = heartExplain
               activePred = heartPred
-              modelName = "Heart Disease Model"
-              modelArch = "XGBoost Classifier v1.0"
-              defaultThreshold = 0.40
+              conditionName = "Heart Disease"
             } else if (selectedExplainModel === "diabetes") {
               activeExplain = diabetesExplain
               activePred = diabetesPred
-              modelName = "Diabetes Mellitus Model"
-              modelArch = "LightGBM Classifier v1.0"
-              defaultThreshold = 0.70
+              conditionName = "Diabetes Mellitus"
             } else if (selectedExplainModel === "hypertension") {
               activeExplain = htnExplain
               activePred = htnPred
-              modelName = "Hypertension Risk Model"
-              modelArch = "XGBoost Classifier v1.0"
-              defaultThreshold = 0.60
+              conditionName = "Hypertension"
             } else if (selectedExplainModel === "obesity") {
               activeExplain = obesityExplain
               activePred = obesityPred
-              modelName = "Obesity Risk Model"
-              modelArch = "LightGBM Classifier v1.0"
-              defaultThreshold = 0.50
+              conditionName = "Obesity Risk"
             } else if (selectedExplainModel === "stroke") {
               activeExplain = strokeExplain
               activePred = strokePred
-              modelName = "Stroke Risk Model"
-              modelArch = "LightGBM Classifier v1.0"
-              defaultThreshold = 0.50
+              conditionName = "Stroke Risk"
             } else if (selectedExplainModel === "ckd") {
               activeExplain = ckdExplain
               activePred = ckdPred
-              modelName = "Chronic Kidney Disease Model"
-              modelArch = "XGBoost Classifier v1.0"
-              defaultThreshold = 0.33
+              conditionName = "Chronic Kidney Disease"
             }
 
             const contributors: any[] = activeExplain?.top_contributors || activeExplain?.top_contributions || []
@@ -1077,47 +882,24 @@ export default function DashboardPage() {
                     <Info className="h-5 w-5" />
                   </div>
                   <div className="text-sm font-bold text-slate-800">
-                    Explainability unavailable for this model
+                    No factor breakdown available yet
                   </div>
                   <p className="text-xs text-slate-500 max-w-md mx-auto">
-                    TreeSHAP attributions require an active assessment submission for this disease vertical. Complete an assessment to compute personalized feature attributions.
+                    Complete a health assessment to view the top measurements influencing your {conditionName} score.
                   </p>
                 </div>
               )
             }
 
-            const baseVal = activeExplain.base_value !== undefined && activeExplain.base_value !== null ? Number(activeExplain.base_value) : null
             const riskPct = activePred?.risk_score !== undefined ? (activePred.risk_score * 100).toFixed(1) : (activeExplain.risk_score !== undefined ? (activeExplain.risk_score * 100).toFixed(1) : null)
-            const thresholdVal = activePred?.threshold !== undefined ? activePred.threshold : (activeExplain.threshold !== undefined ? activeExplain.threshold : defaultThreshold)
 
             return (
               <div className="space-y-4">
-                {/* Metrics Header */}
-                <div className="grid gap-3 sm:grid-cols-4 rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 text-xs">
-                  <div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Model Algorithm</div>
-                    <div className="font-bold text-slate-900 mt-0.5">{modelName}</div>
-                    <div className="text-[10px] text-slate-500 font-mono">{modelArch}</div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Predicted Risk Score</div>
-                    <div className="font-bold text-slate-900 mt-0.5 text-sm">
-                      {riskPct !== null ? `${riskPct}%` : "Calculated"}
-                    </div>
-                    <div className="text-[10px] text-slate-500">Operating Threshold τ = {Number(thresholdVal).toFixed(2)}</div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Base Expected Value</div>
-                    <div className="font-bold text-slate-900 mt-0.5 font-mono text-sm">
-                      {baseVal !== null ? baseVal.toFixed(4) : "Cohort Prior"}
-                    </div>
-                    <div className="text-[10px] text-slate-500 font-mono">E[f(X)] baseline</div>
-                  </div>
-                  <div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Attribution Method</div>
-                    <div className="font-bold text-emerald-700 mt-0.5">TreeSHAP Exact</div>
-                    <div className="text-[10px] text-slate-500">Game-theoretic credit allocation</div>
-                  </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-3 text-xs">
+                  <span className="font-bold text-slate-900">{conditionName}</span>
+                  <span className="font-bold text-slate-700 tabular-nums">
+                    Estimated Score: {riskPct !== null ? `${riskPct}%` : "Evaluated"}
+                  </span>
                 </div>
 
                 {/* Attribution Table */}
@@ -1125,12 +907,10 @@ export default function DashboardPage() {
                   <table className="w-full text-left text-xs">
                     <thead className="bg-slate-50/80 text-slate-500 border-b border-slate-100 text-[11px]">
                       <tr>
-                        <th className="px-3.5 py-2.5 font-bold">Feature Description</th>
-                        <th className="px-3.5 py-2.5 font-bold">Feature Key</th>
-                        <th className="px-3.5 py-2.5 font-bold text-right">Patient Input Value</th>
-                        <th className="px-3.5 py-2.5 font-bold text-right">Attribution (φ_i)</th>
-                        <th className="px-3.5 py-2.5 font-bold text-center">Direction</th>
-                        <th className="px-3.5 py-2.5 font-bold w-48">Relative Impact</th>
+                        <th className="px-3.5 py-2.5 font-bold">Health Factor</th>
+                        <th className="px-3.5 py-2.5 font-bold text-right">Your Value</th>
+                        <th className="px-3.5 py-2.5 font-bold text-center">Impact</th>
+                        <th className="px-3.5 py-2.5 font-bold w-48">Strength</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 bg-white">
@@ -1144,14 +924,8 @@ export default function DashboardPage() {
                             <td className="px-3.5 py-2.5 font-medium text-slate-900">
                               {c.human_readable ? c.human_readable.split(" increases")[0].split(" decreases")[0] : c.feature}
                             </td>
-                            <td className="px-3.5 py-2.5 font-mono text-[10px] text-slate-400">
-                              {c.feature}
-                            </td>
-                            <td className="px-3.5 py-2.5 text-right font-mono font-bold text-slate-800">
+                            <td className="px-3.5 py-2.5 text-right font-semibold text-slate-800 tabular-nums">
                               {valStr}
-                            </td>
-                            <td className={`px-3.5 py-2.5 text-right font-mono font-bold ${isIncrease ? "text-rose-600" : "text-emerald-600"}`}>
-                              {c.contribution > 0 ? "+" : ""}{Number(c.contribution).toFixed(4)}
                             </td>
                             <td className="px-3.5 py-2.5 text-center">
                               <span className={`inline-block rounded px-2 py-0.5 text-[10px] font-bold ${
@@ -1159,7 +933,7 @@ export default function DashboardPage() {
                                   ? "bg-rose-50 text-rose-700 border border-rose-200"
                                   : "bg-emerald-50 text-emerald-700 border border-emerald-200"
                               }`}>
-                                {isIncrease ? "Increases Risk" : "Decreases Risk"}
+                                {isIncrease ? "Increases Risk" : "Lowers Risk"}
                               </span>
                             </td>
                             <td className="px-3.5 py-2.5">
@@ -1195,7 +969,7 @@ export default function DashboardPage() {
               <div>
                 <h3 className="text-sm font-bold text-slate-900">Personalized Health Recommendations</h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Actionable guidance generated from risk priorities, SHAP attributions, and lifestyle inputs.
+                  Actionable guidance tailored from your latest assessment and wellness habits.
                 </p>
               </div>
               <button
@@ -1237,28 +1011,12 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* Longitudinal Risk Chart & System Overview */}
-        <div className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-          <RiskChart data={chartSeries} />
+        {/* Longitudinal Risk Chart */}
+        <RiskChart data={chartSeries} />
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 shadow-xs">
-            <h3 className="text-sm font-bold text-slate-900">System Architecture Overview</h3>
-            <div className="space-y-3 text-xs">
-              <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 space-y-1">
-                <div className="font-bold text-slate-900">6 Validated Disease Models</div>
-                <div className="text-slate-600 leading-relaxed">
-                  Heart (XGBoost @ 0.40), Diabetes (LightGBM @ 0.70), Hypertension (XGBoost @ 0.60), Obesity (LightGBM @ 0.50), Stroke (LightGBM @ 0.50), CKD (XGBoost @ 0.33).
-                </div>
-              </div>
-              <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 space-y-1">
-                <div className="font-bold text-slate-900">Layer B Wellness Isolation</div>
-                <div className="text-slate-600 leading-relaxed">
-                  Sleep, Physical Activity, USDA Nutrition, and Stress Intelligence evaluate lifestyle habits independently without altering Layer A clinical risk probabilities.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p className="text-center text-[11px] text-slate-400 pt-1">
+          LifeOS screening results and wellness metrics are informational estimates only and not a substitute for professional medical diagnosis.
+        </p>
       </div>
     </SiteShell>
   )

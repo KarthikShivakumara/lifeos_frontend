@@ -99,14 +99,9 @@ export default function ActivityPage() {
               <Activity className="h-5 w-5" />
             </div>
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl font-bold tracking-tight text-slate-900">Physical Activity Intelligence</h1>
-                <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-                  Layer B Wellness
-                </span>
-              </div>
+              <h1 className="text-xl font-bold tracking-tight text-slate-900">Activity &amp; Calories</h1>
               <p className="text-xs text-slate-500 mt-1">
-                LightGBM Calorie Expenditure Regressor (R² = 0.9963) paired with deterministic sedentary risk scoring against WHO/CDC exercise guidelines.
+                Estimate workout calorie burn and track daily movement and step goals.
               </p>
             </div>
           </div>
@@ -127,15 +122,12 @@ export default function ActivityPage() {
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-xs space-y-6">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600 dark:text-amber-400">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-600">
                   <Flame className="h-4 w-4" />
-                  <span>LightGBM Regressor (MAE = 2.61 kcal)</span>
+                  <span>Calorie Burn Estimator</span>
                 </span>
-                <h2 className="mt-1 text-base font-bold text-slate-900 dark:text-slate-100">Workout Energy Expenditure Estimator</h2>
+                <h2 className="mt-1 text-base font-bold text-slate-900">Workout Energy Expenditure</h2>
               </div>
-              <span className="text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-md">
-                15,000 Trained Cohorts
-              </span>
             </div>
 
             {/* Input Form */}
@@ -264,11 +256,11 @@ export default function ActivityPage() {
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-xs space-y-6">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
                   <Footprints className="h-4 w-4" />
-                  <span>WHO Physical Activity Standards</span>
+                  <span>Daily Activity Guidelines</span>
                 </span>
-                <h2 className="mt-1 text-base font-bold text-slate-900 dark:text-slate-100">Daily Movement & Sedentary Risk Profile</h2>
+                <h2 className="mt-1 text-base font-bold text-slate-900">Movement &amp; Sedentary Balance</h2>
               </div>
             </div>
 
@@ -346,20 +338,20 @@ export default function ActivityPage() {
                     <span className="text-[10px] text-slate-400">out of 100</span>
                   </div>
 
-                  <div className="rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 p-3">
+                  <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                     <span className="text-[10px] text-slate-500 uppercase font-semibold">Activity Level</span>
-                    <div className="mt-1 text-sm font-bold capitalize text-emerald-600 dark:text-emerald-400">
+                    <div className="mt-1 text-sm font-bold capitalize text-emerald-600">
                       {activitySignal.activity_level}
                     </div>
-                    <span className="text-[10px] text-slate-400">WHO target: &ge;7.5k</span>
+                    <span className="text-[10px] text-slate-400">Goal: 7.5k+ steps</span>
                   </div>
 
-                  <div className="rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 p-3">
+                  <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-3">
                     <span className="text-[10px] text-slate-500 uppercase font-semibold">Sedentary Risk</span>
                     <div className={`mt-1 text-sm font-bold capitalize ${activitySignal.sedentary_risk === "elevated" ? "text-rose-500" : activitySignal.sedentary_risk === "moderate" ? "text-amber-500" : "text-emerald-600"}`}>
                       {activitySignal.sedentary_risk}
                     </div>
-                    <span className="text-[10px] text-slate-400">Threshold: &lt;8.0h</span>
+                    <span className="text-[10px] text-slate-400">Goal: &lt;8h sitting</span>
                   </div>
                 </div>
 
@@ -385,13 +377,9 @@ export default function ActivityPage() {
               </div>
             )}
 
-            {/* Non-diagnostic Disclaimer */}
-            <div className="flex items-start gap-2.5 rounded-xl border border-amber-200/80 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/30 p-3 text-[11px] text-amber-900 dark:text-amber-200">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
-              <span>
-                <strong>[Non-diagnostic wellness indicator]</strong> Energy expenditure and sedentary risk scores represent lifestyle modeling. Physical activity observations reside strictly in Layer B and do not modify clinical disease probabilities.
-              </span>
-            </div>
+            <p className="text-[11px] text-slate-400">
+              For fitness and lifestyle tracking only.
+            </p>
           </div>
         </div>
       </div>

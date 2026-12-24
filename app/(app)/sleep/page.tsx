@@ -271,14 +271,9 @@ export default function SleepPage() {
               <Moon className="h-5 w-5" />
             </div>
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl font-bold tracking-tight text-slate-900">Sleep Architecture &amp; Circadian Wellness</h1>
-                <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-                  Layer B Wellness
-                </span>
-              </div>
+              <h1 className="text-xl font-bold tracking-tight text-slate-900">Sleep &amp; Recovery</h1>
               <p className="text-xs text-slate-500 mt-1">
-                Calibrated Logistic Regression (ROC-AUC = 0.9419) tracking circadian alignment, sleep duration boundaries, and 7-day cumulative sleep debt.
+                Track nightly rest, 7-day sleep debt, and bedtime consistency.
               </p>
             </div>
           </div>
@@ -337,14 +332,14 @@ export default function SleepPage() {
 
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs">
           <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
-            <span>Screening Indicator</span>
+            <span>Sleep Risk Indicator</span>
             <ShieldCheck className="h-4 w-4 text-indigo-500" />
           </div>
           <div className={`mt-3 text-2xl font-black capitalize ${riskColorClass}`}>
             {predicting && !prediction ? "Evaluating..." : `${prediction ? prediction.risk_level : "low"} Risk`}
           </div>
-          <div className="mt-2 text-[10px] text-slate-500">
-            Score: {prediction ? prediction.risk_score.toFixed(4) : "—"} (Threshold: {prediction ? prediction.threshold : 0.65})
+          <div className="mt-2 text-xs text-slate-500">
+            Based on duration, quality &amp; stress
           </div>
         </div>
       </div>
@@ -446,15 +441,15 @@ export default function SleepPage() {
                 />
               </div>
 
-              <div className="rounded-xl border border-indigo-100 dark:border-indigo-900/60 bg-indigo-50/50 dark:bg-indigo-950/30 p-4 space-y-1.5">
+              <div className="rounded-xl border border-indigo-100 bg-indigo-50/50 p-4 space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-indigo-950 dark:text-indigo-200">Sleep Disorder Screening Status</span>
+                  <span className="font-bold text-indigo-950">Sleep Recovery Status</span>
                   <span className={`font-bold capitalize ${riskColorClass}`}>
                     {predicting ? "Updating..." : prediction ? `${prediction.risk_level} Risk` : "Low Risk"}
                   </span>
                 </div>
-                <p className="text-[11px] text-indigo-900/80 dark:text-indigo-300/80">
-                  Calibrated probability: {prediction ? prediction.risk_score.toFixed(4) : "—"} against operating threshold {prediction ? prediction.threshold : 0.65}.
+                <p className="text-[11px] text-indigo-900/80">
+                  Evaluated from your logged sleep duration, rest quality, and daily stress.
                 </p>
                 {predictError ? (
                   <p className="text-[11px] font-medium text-rose-600">{predictError}</p>
@@ -467,7 +462,7 @@ export default function SleepPage() {
                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-700 transition"
               >
                 <Save className="h-4 w-4" />
-                Save Night&apos;s Log to 7-Day Architecture
+                Save Night&apos;s Sleep Log
               </button>
 
               {savedNotice ? (
@@ -539,13 +534,9 @@ export default function SleepPage() {
               </div>
             </div>
 
-            {/* Non-diagnostic Disclaimer */}
-            <div className="flex items-start gap-2.5 rounded-xl border border-amber-200/80 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/30 p-3 text-[11px] text-amber-900 dark:text-amber-200">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
-              <span>
-                <strong>[Non-diagnostic wellness indicator]</strong> Sleep architecture and disorder screening models are probabilistic lifestyle assessments. Sleep observations are strictly isolated to Layer B and cannot alter Layer A clinical disease probabilities.
-              </span>
-            </div>
+            <p className="text-[11px] text-slate-400">
+              For general sleep wellness tracking only; consult a clinician for persistent sleep concerns.
+            </p>
           </div>
         </div>
       </div>

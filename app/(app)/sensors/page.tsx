@@ -79,9 +79,9 @@ export default function SensorsPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">Wearable &amp; IoT Sensor Telemetry</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">Smartwatch &amp; Health Connect</h1>
             <p className="text-xs text-slate-500 mt-0.5">
-              Connect Fastrack Smart / Google Fit via Android Health Connect or ingest ESP32 gateway telemetry.
+              Sync vitals, steps, calories, and sleep from your smartwatch via Android Health Connect.
             </p>
           </div>
           <Button
@@ -91,7 +91,7 @@ export default function SensorsPage() {
             className="text-xs self-start sm:self-auto"
           >
             <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${loadingList ? "animate-spin" : ""}`} />
-            Refresh Telemetry
+            Refresh
           </Button>
         </div>
 
@@ -198,12 +198,12 @@ export default function SensorsPage() {
           )}
         </Card>
 
-        {/* Manual / ESP32 Gateway Fallback */}
+        {/* Manual Sensor Entry */}
         <Card className="space-y-4">
           <div>
-            <CardTitle className="text-base">IoT Sensor Gateway (Manual / ESP32)</CardTitle>
+            <CardTitle className="text-base">Manual Measurement Entry</CardTitle>
             <CardDescription className="text-xs">
-              Post readings manually or from ESP32, MAX30102, MPU6050 hardware gateways.
+              Log a manual sensor or device reading directly to your health timeline.
             </CardDescription>
           </div>
           <div className="grid gap-3 md:grid-cols-4">
