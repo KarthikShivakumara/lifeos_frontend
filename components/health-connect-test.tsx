@@ -38,6 +38,7 @@ export function HealthConnectTest({ onSynced }: HealthConnectTestProps) {
   const [permissions, setPermissions] = useState<HealthConnectPermissionsResult | null>(null)
   const [syncResult, setSyncResult] = useState<HealthConnectSyncResult | null>(null)
   const [backendUploadedCount, setBackendUploadedCount] = useState<number | null>(null)
+  const [lookbackDays, setLookbackDays] = useState<number>(14)
   const [loading, setLoading] = useState(false)
   const [syncing, setSyncing] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -47,55 +48,16 @@ export function HealthConnectTest({ onSynced }: HealthConnectTestProps) {
     const native = Capacitor.isNativePlatform()
     setIsNative(native)
     if (native) {
-      handleCheckAvailability()
+      handleCheckAvailability(true)
     }
   }, [])
 
-  const handleCheckAvailability = async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const res = await checkHealthConnectAvailability()
-      setAvailability(res)
-      if (res.available) {
-        const perms = await getHealthConnectPermissions()
-        setPermissions(perms)
-      }
-    } catch (err: any) {
-      setError(err?.message || "Failed to check availability.")
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const handleRequestPermissions = async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const res = await requestHealthConnectPermissions()
-      setPermissions(res)
-    } catch (err: any) {
-      setError(err?.message || "Failed to request permissions.")
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const handleOpenSettings = async () => {
-    setError(null)
-    try {
-      await openHealthConnectSettings()
-    } catch (err: any) {
-      setError(err?.message || "Could not open Health Connect settings.")
-    }
-  }
-
-  const handleSyncWatch = async () => {
+  const syncWithDays = async (daysToSync: number) => {
     setSyncing(true)
     setError(null)
     setBackendUploadedCount(null)
     try {
-      const res = await syncHealthConnectData(7)
+      const res = await syncHealthConnectData(daysToSync, true)
       setSyncResult(res)
 
       if (res.readings && res.readings.length > 0) {
@@ -116,6 +78,55 @@ export function HealthConnectTest({ onSynced }: HealthConnectTestProps) {
     } finally {
       setSyncing(false)
     }
+  }
+
+  const handleCheckAvailability = async (autoSyncIfGranted = false) => {
+    setLoading(true)
+    setError(null)
+    try {
+      const res = await checkHealthConnectAvailability()
+      setAvailability(res)
+      if (res.available) {
+        const perms = await getHealthConnectPermissions()
+        setPermissions(perms)
+        if (autoSyncIfGranted && perms.totalGranted > 0) {
+          await syncWithDays(lookbackDays)
+        }
+      }
+    } catch (err: any) {
+      setError(err?.message || "Failed to check availability.")
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleRequestPermissions = async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const res = await requestHealthConnectPermissions()
+      setPermissions(res)
+      if (res.totalGranted > 0) {
+        await syncWithDays(lookbackDays)
+      }
+    } catch (err: any) {
+      setError(err?.message || "Failed to request permissions.")
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleOpenSettings = async () => {
+    setError(null)
+    try {
+      await openHealthConnectSettings()
+    } catch (err: any) {
+      setError(err?.message || "Could not open Health Connect settings.")
+    }
+  }
+
+  const handleSyncWatch = async () => {
+    await syncWithDays(lookbackDays)
   }
 
   const summary = syncResult?.summary
@@ -145,9 +156,9 @@ export function HealthConnectTest({ onSynced }: HealthConnectTestProps) {
         </span>
       </div>
 
-      <div className="flex flex-wrap gap-2 pt-1">
+      <div className="flex flex-wrap items-center gap-2 pt-1">
         <Button
-          onClick={handleCheckAvailability}
+          onClick={() => handleCheckAvailability(false)}
           disabled={loading || syncing}
           variant="secondary"
           className="px-3 py-1.5 text-xs"
@@ -162,15 +173,27 @@ export function HealthConnectTest({ onSynced }: HealthConnectTestProps) {
           className="px-3 py-1.5 text-xs"
         >
           <ShieldCheck className="h-3.5 w-3.5 mr-1.5" />
-          Request Watch Permissions
+          Grant Google Fit / Health Permissions
         </Button>
+        <select
+          value={lookbackDays}
+          onChange={(e) => setLookbackDays(Number(e.target.value))}
+          disabled={loading || syncing || !isNative}
+          className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700"
+          aria-label="Sync lookback range"
+        >
+          <option value={1}>Today</option>
+          <option value={7}>Last 7 days</option>
+          <option value={14}>Last 14 days</option>
+          <option value={30}>Last 30 days</option>
+        </select>
         <Button
           onClick={handleSyncWatch}
           disabled={loading || syncing || !isNative}
           className="bg-emerald-600 px-3.5 py-1.5 text-xs hover:bg-emerald-700 text-white"
         >
           <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${syncing ? "animate-spin" : ""}`} />
-          {syncing ? "Syncing Watch..." : "Sync Watch Readings"}
+          {syncing ? "Fetching Google Fit Data..." : "Fetch Google Fit Recordings"}
         </Button>
         {isNative && (
           <Button
@@ -238,12 +261,17 @@ export function HealthConnectTest({ onSynced }: HealthConnectTestProps) {
       {syncResult && (
         <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-emerald-900">
               <CheckCircle2 className="h-4 w-4 text-emerald-600" />
               <span>
-                Synced {syncResult.readings.length} watch metric(s)
-                {backendUploadedCount !== null ? ` • Saved ${backendUploadedCount} to cloud` : ""}
+                Fetched {syncResult.readings.length} reading(s) (last {syncResult.windowDays}d)
+                {backendUploadedCount !== null ? ` • Synced ${backendUploadedCount} to account` : ""}
               </span>
+              {syncResult.googleFitDetected && (
+                <span className="rounded-full bg-emerald-600 text-white px-2 py-0.5 text-[10px] font-bold">
+                  Google Fit Connected ({syncResult.googleFitRecordsCount ?? 0} readings)
+                </span>
+              )}
             </div>
             <span className="text-[10px] font-mono text-slate-500">
               Sources: {syncResult.dataOrigins.length > 0 ? syncResult.dataOrigins.join(", ") : "None detected yet"}
@@ -253,47 +281,82 @@ export function HealthConnectTest({ onSynced }: HealthConnectTestProps) {
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 text-xs">
             <div className="rounded-lg bg-white border border-slate-200 p-2.5">
               <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-slate-500">
-                <Footprints className="h-3.5 w-3.5 text-sky-600" /> Today&apos;s Steps
+                <Footprints className="h-3.5 w-3.5 text-sky-600" /> Steps
               </div>
-              <div className="text-lg font-extrabold text-slate-900 mt-0.5">
-                {summary?.steps_today !== undefined ? summary.steps_today.toLocaleString() : "—"}
+              <div className="text-lg font-extrabold text-slate-900 mt-0.5 tabular-nums">
+                {(summary?.steps_today ?? summary?.steps_latest) !== undefined
+                  ? (summary?.steps_today ?? summary?.steps_latest)!.toLocaleString()
+                  : "—"}
               </div>
+              {(summary?.steps_latest_date || summary?.distance_km !== undefined) && (
+                <div className="text-[10px] text-slate-500 mt-0.5">
+                  {summary?.steps_latest_date ? `${summary.steps_latest_date}` : ""}
+                  {summary?.distance_km !== undefined ? ` · ${summary.distance_km} km` : ""}
+                </div>
+              )}
             </div>
             <div className="rounded-lg bg-white border border-slate-200 p-2.5">
               <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-slate-500">
                 <HeartPulse className="h-3.5 w-3.5 text-rose-600" /> Heart Rate
               </div>
-              <div className="text-lg font-extrabold text-slate-900 mt-0.5">
+              <div className="text-lg font-extrabold text-slate-900 mt-0.5 tabular-nums">
                 {summary?.heart_rate_bpm !== undefined ? `${summary.heart_rate_bpm} bpm` : "—"}
               </div>
+              {(summary?.resting_heart_rate_bpm !== undefined || summary?.heart_rate_avg_window !== undefined) && (
+                <div className="text-[10px] text-slate-500 mt-0.5">
+                  {summary?.resting_heart_rate_bpm !== undefined ? `Rest: ${summary.resting_heart_rate_bpm} bpm` : ""}
+                  {summary?.resting_heart_rate_bpm !== undefined && summary?.heart_rate_avg_window !== undefined ? " · " : ""}
+                  {summary?.heart_rate_avg_window !== undefined ? `Avg: ${summary.heart_rate_avg_window} bpm` : ""}
+                </div>
+              )}
             </div>
             <div className="rounded-lg bg-white border border-slate-200 p-2.5">
               <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-slate-500">
-                <Flame className="h-3.5 w-3.5 text-amber-600" /> Calories (Active / Total)
+                <Flame className="h-3.5 w-3.5 text-amber-600" /> Calories
               </div>
-              <div className="text-lg font-extrabold text-slate-900 mt-0.5">
-                {summary?.active_calories_kcal ?? summary?.total_calories_kcal ?? "—"}
-                {(summary?.active_calories_kcal !== undefined || summary?.total_calories_kcal !== undefined) ? " kcal" : ""}
+              <div className="text-lg font-extrabold text-slate-900 mt-0.5 tabular-nums">
+                {(summary?.active_calories_kcal ?? summary?.total_calories_kcal ?? summary?.active_calories_latest ?? summary?.total_calories_latest) !== undefined
+                  ? `${summary?.active_calories_kcal ?? summary?.total_calories_kcal ?? summary?.active_calories_latest ?? summary?.total_calories_latest} kcal`
+                  : "—"}
               </div>
+              {(summary?.active_calories_latest_date || summary?.total_calories_latest_date) && (
+                <div className="text-[10px] text-slate-500 mt-0.5">
+                  {summary?.active_calories_kcal !== undefined ? "Active" : "Total"} · {summary?.active_calories_latest_date ?? summary?.total_calories_latest_date}
+                </div>
+              )}
             </div>
             <div className="rounded-lg bg-white border border-slate-200 p-2.5">
               <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-slate-500">
                 <Moon className="h-3.5 w-3.5 text-indigo-600" /> Sleep / SpO2
               </div>
-              <div className="text-lg font-extrabold text-slate-900 mt-0.5">
+              <div className="text-lg font-extrabold text-slate-900 mt-0.5 tabular-nums">
                 {summary?.sleep_hours_latest !== undefined ? `${summary.sleep_hours_latest}h` : "—"}
-                {summary?.spo2_percent !== undefined ? ` • ${summary.spo2_percent}%` : ""}
+                {summary?.spo2_percent !== undefined ? ` · ${summary.spo2_percent}%` : ""}
               </div>
+              {summary?.sleep_end_time && (
+                <div className="text-[10px] text-slate-500 mt-0.5">
+                  Ended {new Date(summary.sleep_end_time).toLocaleDateString()}
+                </div>
+              )}
             </div>
           </div>
 
+          {syncResult.errors && Object.keys(syncResult.errors).length > 0 && (
+            <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-2.5 text-[11px] text-amber-900">
+              <span className="font-semibold">Partial access note: </span>
+              {Object.entries(syncResult.errors)
+                .map(([k, v]) => `${k}: ${v}`)
+                .join(" | ")}
+            </div>
+          )}
+
           {syncResult.readings.length === 0 && (
             <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-[11px] text-amber-900 space-y-1">
-              <div className="font-bold">Connected to Fastrack → Google Fit, but Health Connect returned 0 records?</div>
+              <div className="font-bold">Google Fit is linked to Health Connect, but 0 readings were returned?</div>
               <ol className="list-decimal pl-4 space-y-0.5">
-                <li>Open <strong>Google Fit</strong> → Profile → Settings (gear icon) → enable <strong>&ldquo;Sync Fit with Health Connect&rdquo;</strong> (and set up all data types).</li>
-                <li>Open <strong>Health Connect Settings</strong> above → <strong>App permissions → Google Fit</strong> → allow <strong>Write</strong> access for Steps, Heart rate, Calories, Sleep, Distance, and Oxygen saturation.</li>
-                <li>Open the <strong>Fastrack Smart</strong> app so your watch completes one fresh sync to Google Fit, then tap <strong>Sync Watch Readings</strong> again.</li>
+                <li>Tap <strong>Grant Google Fit / Health Permissions</strong> above and allow all 8 data types for LifeOS.</li>
+                <li>Open <strong>Health Connect Settings</strong> → <strong>App permissions → Google Fit</strong> and verify Google Fit has <strong>Write</strong> enabled for Steps, Heart rate, Calories, Sleep, Distance, and Oxygen saturation.</li>
+                <li>Try switching the range selector above to <strong>Last 14 days</strong> or <strong>Last 30 days</strong>, then tap <strong>Fetch Google Fit Recordings</strong>.</li>
               </ol>
             </div>
           )}

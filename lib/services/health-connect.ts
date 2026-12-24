@@ -26,16 +26,29 @@ export interface SyncedSmartwatchReading {
 
 export interface HealthConnectSummary {
   steps_today?: number
+  steps_latest?: number
+  steps_latest_date?: string
   heart_rate_bpm?: number
   heart_rate_time?: string
   heart_rate_avg_24h?: number
+  heart_rate_avg_window?: number
+  heart_rate_min_window?: number
+  heart_rate_max_window?: number
   resting_heart_rate_bpm?: number
+  resting_heart_rate_time?: string
   active_calories_kcal?: number
+  active_calories_latest?: number
+  active_calories_latest_date?: string
   total_calories_kcal?: number
+  total_calories_latest?: number
+  total_calories_latest_date?: string
   distance_km?: number
+  distance_latest_date?: string
   sleep_hours_latest?: number
+  sleep_start_time?: string
   sleep_end_time?: string
   spo2_percent?: number
+  spo2_time?: string
 }
 
 export interface HealthConnectSyncResult {
@@ -43,6 +56,9 @@ export interface HealthConnectSyncResult {
   windowDays: number
   grantedPermissions: string[]
   dataOrigins: string[]
+  googleFitDetected?: boolean
+  googleFitRecordsCount?: number
+  totalRecordsScanned?: number
   summary: HealthConnectSummary
   readings: SyncedSmartwatchReading[]
   errors: Record<string, string>
@@ -53,7 +69,7 @@ export interface HealthConnectPluginInterface {
   getGrantedPermissions(): Promise<HealthConnectPermissionsResult>
   requestPermissions(): Promise<HealthConnectPermissionsResult>
   openHealthConnectSettings(): Promise<{ opened: boolean }>
-  syncHealthData(options?: { days?: number }): Promise<HealthConnectSyncResult>
+  syncHealthData(options?: { days?: number; preferGoogleFit?: boolean }): Promise<HealthConnectSyncResult>
 }
 
 const NativeHealthConnect = registerPlugin<HealthConnectPluginInterface>("HealthConnect")
@@ -117,10 +133,10 @@ export async function openHealthConnectSettings(): Promise<{ opened: boolean }> 
   return await NativeHealthConnect.openHealthConnectSettings()
 }
 
-export async function syncHealthConnectData(days = 7): Promise<HealthConnectSyncResult> {
+export async function syncHealthConnectData(days = 14, preferGoogleFit = true): Promise<HealthConnectSyncResult> {
   if (!Capacitor.isNativePlatform()) {
     throw new Error("Health Connect sync requires the LifeOS Android app.")
   }
 
-  return await NativeHealthConnect.syncHealthData({ days })
+  return await NativeHealthConnect.syncHealthData({ days, preferGoogleFit })
 }
