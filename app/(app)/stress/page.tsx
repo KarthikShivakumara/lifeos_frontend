@@ -157,16 +157,11 @@ export default function StressPage() {
               <Brain className="h-5 w-5" />
             </div>
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl font-bold tracking-tight text-slate-900">
-                  Stress Wellness Intelligence
-                </h1>
-                <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-                  Layer B Subsystem
-                </span>
-              </div>
+              <h1 className="text-xl font-bold tracking-tight text-slate-900">
+                Stress &amp; Recovery
+              </h1>
               <p className="text-xs text-slate-500 mt-1">
-                Longitudinal stress tracking, observational lifestyle patterns, and restorative wellness decision support.
+                Track daily stress levels, recovery patterns, and relaxation habits.
               </p>
             </div>
           </div>
@@ -183,19 +178,10 @@ export default function StressPage() {
           </div>
         </div>
 
-      {/* Mandatory Non-Diagnostic Safety Callout */}
-      <div className="rounded-2xl border border-amber-200/80 bg-amber-50/70 p-4 text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200 flex items-start gap-3">
-        <Info className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
-        <div className="text-xs leading-relaxed">
-          <span className="font-bold">Wellness Indicator — Not a Medical Diagnosis: </span>
-          The LifeOS Stress Wellness Index is an observational self-reflection tool designed to help you track daily tension and lifestyle habits. It does not diagnose anxiety, depression, PTSD, or other mental health disorders. If you are experiencing overwhelming distress, please reach out to a healthcare provider.
-        </div>
-      </div>
-
       {/* Overview Cards Grid */}
-      <div className="grid gap-6 md:grid-cols-4">
+      <div className="grid gap-6 md:grid-cols-3">
         {/* 1. Current Index Card */}
-        <div className="md:col-span-2 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 flex flex-col justify-between">
+        <div className="md:col-span-2 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <div>
               <span className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
@@ -248,43 +234,21 @@ export default function StressPage() {
         </div>
 
         {/* 2. 30-Day Checkin Consistency */}
-        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 flex flex-col justify-between">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs flex flex-col justify-between">
           <div>
             <span className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
               Check-in Consistency
             </span>
-            <div className="mt-2 text-3xl font-extrabold text-slate-900 dark:text-white">
+            <div className="mt-2 text-3xl font-extrabold text-slate-900 tabular-nums">
               {summary ? `${summary.consistency_score.toFixed(0)}%` : "0%"}
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               {summary ? `${summary.total_checkins_30d} check-ins logged in past 30 days` : "Log daily for richer trends."}
             </p>
           </div>
-          <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-400">
-            Peak: <span className="font-bold text-slate-700 dark:text-slate-200">{summary?.highest_index_30d ?? "—"}</span> · Lowest: <span className="font-bold text-slate-700 dark:text-slate-200">{summary?.lowest_index_30d ?? "—"}</span>
+          <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-400">
+            Peak: <span className="font-bold text-slate-700">{summary?.highest_index_30d ?? "—"}</span> · Lowest: <span className="font-bold text-slate-700">{summary?.lowest_index_30d ?? "—"}</span>
           </div>
-        </div>
-
-        {/* 3. Subsystem Independence Card */}
-        <div className="rounded-3xl border border-purple-200/80 bg-purple-50/40 p-6 shadow-sm dark:border-purple-900/50 dark:bg-purple-950/20 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center gap-2 text-purple-800 dark:text-purple-300 font-bold text-xs">
-              <ShieldCheck className="h-4 w-4 text-purple-600" />
-              <span>Layer B Guaranteed</span>
-            </div>
-            <div className="mt-2 text-sm font-semibold text-slate-800 dark:text-slate-200 leading-snug">
-              Isolated from Disease Models
-            </div>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-              Stress scores never alter clinical disease risk probabilities (Heart, Diabetes, HTN, CKD, Stroke) or Risk Fusion.
-            </p>
-          </div>
-          <Link
-            href="/dashboard"
-            className="mt-4 text-xs font-semibold text-purple-700 dark:text-purple-300 hover:underline inline-flex items-center gap-1"
-          >
-            View Clinical Dashboard →
-          </Link>
         </div>
       </div>
 
@@ -297,8 +261,8 @@ export default function StressPage() {
               <Zap className="h-5 w-5 text-purple-600" />
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">Daily Stress Check-in</h2>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Rate your feelings today on a 0 to 10 scale. Check-ins are appended to your immutable history.
+            <p className="text-xs text-slate-500 mt-0.5">
+              Rate how you&apos;re feeling today on a 0 to 10 scale.
             </p>
           </div>
 

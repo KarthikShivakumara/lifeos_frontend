@@ -524,19 +524,19 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5" /> Clinical Safety Verified
+                <ShieldCheck className="w-3.5 h-3.5" /> Guided Health Check
               </span>
               <span className="text-xs text-slate-400">Step {Math.min(currentStep, 6)} of 6</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white">Health Risk Assessment</h1>
             <p className="text-sm text-slate-300 mt-1 max-w-xl">
-              Complete guided measurement entries evaluated across 6 production ML disease risk models & wellness engines.
+              Enter your health measurements and daily habits to review personalized preventive risk insights.
             </p>
           </div>
 
           <div className="hidden md:flex items-center gap-2 bg-slate-800/80 backdrop-blur px-3 py-2 rounded-xl border border-slate-700/60">
             <Sparkles className="w-4 h-4 text-emerald-400" />
-            <span className="text-xs text-slate-300">TreeSHAP Explainable Intelligence</span>
+            <span className="text-xs text-slate-300">Personalized Screening</span>
           </div>
         </div>
 
@@ -605,7 +605,7 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
                 explanation="Your current chronological age in years."
                 unit="years"
                 rangeHint="14 – 100 years"
-                tooltipContent="Age is a primary baseline risk factor used in Heart (XGBoost), Diabetes, Hypertension, and Stroke prediction models."
+                tooltipContent="Age is a primary baseline factor across cardiovascular, metabolic, and stroke health checks."
                 type="number"
                 requiredBadge
                 error={errors.age?.message}
@@ -1059,15 +1059,15 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
           <div className="space-y-6 animate-in fade-in duration-200">
             <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                  <Moon className="w-5 h-5 text-indigo-500" /> Step 5: Sleep & Wellness Signals
+                <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <Moon className="w-5 h-5 text-indigo-500" /> Step 5: Sleep &amp; Daily Habits
                 </h2>
-                <span className="text-xs bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 px-2.5 py-1 rounded-full font-medium border border-indigo-200 dark:border-indigo-800">
-                  Layer B Wellness Signals
+                <span className="text-xs bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full font-medium border border-indigo-200">
+                  Daily Lifestyle
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                These lifestyle measurements feed non-diagnostic sleep, physical activity, and nutrition intelligence models.
+              <p className="text-xs text-slate-500 mt-1">
+                These habits personalize your sleep, physical activity, and nutrition insights.
               </p>
             </div>
 
@@ -1153,17 +1153,17 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
               </div>
 
               {!watchHasKidneyLabs ? (
-                <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                <div className="p-3 rounded-lg bg-white border border-slate-200 text-xs text-slate-600 flex items-start gap-2">
                   <Info className="w-4 h-4 text-cyan-600 shrink-0 mt-0.5" />
                   <div>
-                    <strong>Self-Assessment Mode A Active:</strong> Chronic Kidney Disease risk will be estimated using your entered vitals (blood pressure, age, blood glucose). To prevent clinical inaccuracy, no fake normal creatinine or albumin values will be claimed as your personal measurements.
+                    <strong>Vitals-Based Estimate:</strong> Kidney health screening will use your entered blood pressure, age, and glucose values without assuming missing lab values.
                   </div>
                 </div>
               ) : (
-                <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2">
+                <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
-                    <strong>Lab-Enhanced Mode B Active:</strong> The 24-feature XGBoost kidney model will utilize your actual clinical laboratory biomarkers for individualized risk screening.
+                    <strong>Lab-Enhanced Screening Active:</strong> Your kidney health check will incorporate the lab test results you provide below.
                   </div>
                 </div>
               )}
@@ -1338,16 +1338,16 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs text-amber-800 dark:text-amber-300 flex items-start gap-2.5">
+            <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-start gap-2.5">
               <Info className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
               <div>
-                <strong>Submission Notice:</strong> Clicking <em>"Analyze Health Risk"</em> will execute 6 parallel machine learning disease models (Heart, Diabetes, Hypertension, Obesity, Stroke, CKD), compute TreeSHAP feature attributions, invoke the 4-way Risk Fusion Engine, generate recommendations, and save a canonical snapshot in your Health History.
+                <strong>Ready to submit:</strong> Click <em>&quot;Analyze Health Risk&quot;</em> to evaluate your screening summary, identify key risk factors, generate tailored recommendations, and save this snapshot to your Health History.
               </div>
             </div>
           </div>
         )}
 
-        {/* STEP 8: Real-Time Intelligence Loader */}
+        {/* STEP 8: Analysis Loader */}
         {currentStep === 8 && (
           <div className="py-12 px-4 text-center space-y-6 animate-in fade-in duration-300">
             <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 mx-auto flex items-center justify-center ring-8 ring-emerald-500/10 animate-pulse">
@@ -1355,31 +1355,31 @@ export function AssessmentForm({ token, onCreated }: { token: string; onCreated:
             </div>
 
             <div>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">LifeOS Intelligence Analysis in Progress</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">{status}</p>
+              <h2 className="text-xl font-bold text-slate-900">Analyzing Your Health Assessment</h2>
+              <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">{status}</p>
             </div>
 
             {/* Analysis Progress Steps */}
-            <div className="max-w-md mx-auto space-y-2 text-left bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
+            <div className="max-w-md mx-auto space-y-2 text-left bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
               <div className={`flex items-center gap-2.5 ${analysisPhase >= 1 ? "text-emerald-600 font-semibold" : "text-slate-400"}`}>
                 {analysisPhase > 1 ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <Loader2 className="w-4 h-4 animate-spin" />}
-                <span>1. Feature Contract Validation</span>
+                <span>1. Validating your health measurements</span>
               </div>
               <div className={`flex items-center gap-2.5 ${analysisPhase >= 2 ? "text-emerald-600 font-semibold" : "text-slate-400"}`}>
                 {analysisPhase > 2 ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : analysisPhase === 2 ? <Loader2 className="w-4 h-4 animate-spin" /> : <div className="w-4 h-4 rounded-full border border-slate-300" />}
-                <span>2. Disease Model Inference (6 Disease Verticals)</span>
+                <span>2. Evaluating six preventive health areas</span>
               </div>
               <div className={`flex items-center gap-2.5 ${analysisPhase >= 3 ? "text-emerald-600 font-semibold" : "text-slate-400"}`}>
                 {analysisPhase > 3 ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : analysisPhase === 3 ? <Loader2 className="w-4 h-4 animate-spin" /> : <div className="w-4 h-4 rounded-full border border-slate-300" />}
-                <span>3. TreeSHAP Feature Attribution Computation</span>
+                <span>3. Identifying top contributing factors</span>
               </div>
               <div className={`flex items-center gap-2.5 ${analysisPhase >= 4 ? "text-emerald-600 font-semibold" : "text-slate-400"}`}>
                 {analysisPhase > 4 ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : analysisPhase === 4 ? <Loader2 className="w-4 h-4 animate-spin" /> : <div className="w-4 h-4 rounded-full border border-slate-300" />}
-                <span>4. Risk Fusion Engine & Recommendation Synthesis</span>
+                <span>4. Preparing personalized action steps</span>
               </div>
               <div className={`flex items-center gap-2.5 ${analysisPhase >= 5 ? "text-emerald-600 font-semibold" : "text-slate-400"}`}>
                 {analysisPhase >= 5 ? <Loader2 className="w-4 h-4 animate-spin" /> : <div className="w-4 h-4 rounded-full border border-slate-300" />}
-                <span>5. Storing Snapshot into Health Assessment History</span>
+                <span>5. Saving snapshot to your Health History</span>
               </div>
             </div>
           </div>

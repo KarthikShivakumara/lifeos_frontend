@@ -62,9 +62,9 @@ export default function ReportsPortalPage() {
               <LineChart className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-slate-900">Reporting &amp; Intelligence Center</h1>
+              <h1 className="text-xl font-bold tracking-tight text-slate-900">Health Reports</h1>
               <p className="text-xs text-slate-500 mt-1">
-                Personal longitudinal reports, clinical model audits, dataset metadata, system checks, and 7-day simulation lab.
+                Weekly summaries, monthly reviews, personal health baselines, and PDF downloads.
               </p>
             </div>
           </div>
@@ -82,49 +82,36 @@ export default function ReportsPortalPage() {
               }
             }}
             disabled={downloadingPdf}
-            title="Download single-snapshot clinical health assessment summary PDF"
-            className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 shadow-xs transition-all"
+            title="Download latest health summary PDF"
+            className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-xs transition-all"
           >
             <Download className="h-4 w-4 text-emerald-600" />
-            <span>{downloadingPdf ? "Generating PDF..." : "Export Clinical Snapshot (PDF)"}</span>
+            <span>{downloadingPdf ? "Generating PDF..." : "Download Report (PDF)"}</span>
           </button>
-
-          <Link
-            href="/reports/demo-lab"
-            className="flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 transition-colors"
-          >
-            <FlaskConical className="h-3.5 w-3.5" />
-            <span>Launch 7-Day Demo Lab</span>
-            <ChevronRight className="h-3.5 w-3.5" />
-          </Link>
         </div>
       </div>
 
-      {/* Primary Navigation Hub */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+      {/* Report Sections */}
+      <div className="grid grid-cols-3 gap-2.5">
         <button
           onClick={() => setActiveTab("weekly")}
-          className={`flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border text-xs font-semibold transition-all ${
+          className={`flex items-center justify-center gap-2 p-3 rounded-xl border text-xs font-semibold transition-all ${
             activeTab === "weekly"
-              ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 shadow-xs"
-              : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-slate-300"
+              ? "border-slate-900 bg-slate-900 text-white shadow-xs"
+              : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
           }`}
         >
           <Calendar className="h-4 w-4" />
-          <span>My Health</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab("weekly")}
-          className="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-slate-300 text-xs font-semibold"
-        >
-          <FileText className="h-4 w-4" />
-          <span>Weekly Report</span>
+          <span>Weekly Summary</span>
         </button>
 
         <button
           onClick={() => setActiveTab("monthly")}
-          className="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-slate-300 text-xs font-semibold"
+          className={`flex items-center justify-center gap-2 p-3 rounded-xl border text-xs font-semibold transition-all ${
+            activeTab === "monthly"
+              ? "border-slate-900 bg-slate-900 text-white shadow-xs"
+              : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+          }`}
         >
           <FileSpreadsheet className="h-4 w-4" />
           <span>Monthly Review</span>
@@ -132,62 +119,34 @@ export default function ReportsPortalPage() {
 
         <button
           onClick={() => setActiveTab("baselines")}
-          className="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-slate-300 text-xs font-semibold"
+          className={`flex items-center justify-center gap-2 p-3 rounded-xl border text-xs font-semibold transition-all ${
+            activeTab === "baselines"
+              ? "border-slate-900 bg-slate-900 text-white shadow-xs"
+              : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"
+          }`}
         >
           <Activity className="h-4 w-4" />
-          <span>Health Trends</span>
+          <span>Health Baselines</span>
         </button>
-
-        <Link
-          href="/reports/models"
-          className="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-emerald-500 hover:text-emerald-600 text-xs font-semibold transition-all"
-        >
-          <Sliders className="h-4 w-4 text-emerald-600" />
-          <span>Model Audits</span>
-        </Link>
-
-        <Link
-          href="/reports/datasets"
-          className="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-teal-500 hover:text-teal-600 text-xs font-semibold transition-all"
-        >
-          <Database className="h-4 w-4 text-teal-600" />
-          <span>Dataset Center</span>
-        </Link>
-
-        <Link
-          href="/reports/system"
-          className="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:border-indigo-500 hover:text-indigo-600 text-xs font-semibold transition-all"
-        >
-          <Shield className="h-4 w-4 text-indigo-600" />
-          <span>System Audit</span>
-        </Link>
-
-        <Link
-          href="/reports/demo-lab"
-          className="flex flex-col items-center justify-center gap-1.5 p-3 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50/50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 hover:bg-amber-100 text-xs font-bold transition-all shadow-xs"
-        >
-          <FlaskConical className="h-4 w-4 text-amber-600" />
-          <span>Demo Lab</span>
-        </Link>
       </div>
 
       {/* Main Content Area */}
       {loading ? (
-        <div className="flex h-64 items-center justify-center rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs">
+        <div className="flex h-64 items-center justify-center rounded-2xl border border-slate-200 bg-white shadow-xs">
           <div className="flex items-center gap-3 text-slate-500 font-medium text-sm">
             <div className="h-5 w-5 animate-spin rounded-full border-2 border-emerald-600 border-t-transparent" />
-            Synthesizing longitudinal health intelligence...
+            Loading your health reports...
           </div>
         </div>
       ) : activeTab === "weekly" && weeklyReport ? (
         <div className="space-y-6 animate-in fade-in duration-200">
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-xs space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <span className="inline-flex items-center rounded-full bg-emerald-50 dark:bg-emerald-950 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                  7-Day Longitudinal Synthesis
+                <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                  7-Day Summary
                 </span>
-                <h2 className="mt-2 text-xl font-bold text-slate-900 dark:text-slate-100">Personal Weekly Health Summary</h2>
+                <h2 className="mt-2 text-xl font-bold text-slate-900">Weekly Health Summary</h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">Period: {weeklyReport.period_start} to {weeklyReport.period_end}</p>
               </div>
               <div className="flex items-center gap-2 self-start sm:self-auto">
@@ -214,10 +173,10 @@ export default function ReportsPortalPage() {
                 <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">Trend: <span className="font-semibold text-emerald-600">{weeklyReport.activity_trend}</span></div>
               </div>
 
-              <div className="rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 p-4">
+              <div className="rounded-xl border border-slate-100 bg-slate-50/50 p-4">
                 <div className="text-xs font-semibold uppercase tracking-wider text-slate-500">Report Status</div>
-                <div className="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400">Validated</div>
-                <div className="mt-1 text-xs text-slate-600 dark:text-slate-400">Layer E Adaptive Baseline</div>
+                <div className="mt-1 text-2xl font-bold text-emerald-600">Active</div>
+                <div className="mt-1 text-xs text-slate-600">Personal Baseline</div>
               </div>
             </div>
 
@@ -246,8 +205,8 @@ export default function ReportsPortalPage() {
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-xs space-y-6">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
               <div>
-                <span className="inline-flex items-center rounded-full bg-emerald-50 dark:bg-emerald-950 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                  30-Day Longitudinal Synthesis
+                <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                  30-Day Review
                 </span>
                 <h2 className="mt-2 text-xl font-bold text-slate-900 dark:text-slate-100">Monthly Health Review - {monthlyReport.month_name}</h2>
               </div>

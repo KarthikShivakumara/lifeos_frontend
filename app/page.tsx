@@ -9,18 +9,18 @@ import { Card } from "@/components/ui/card"
 
 const pillars = [
   {
-    title: "Six-Disease Screening",
-    desc: "Evaluates Heart Disease, Diabetes, Hypertension, Obesity, Stroke, and CKD using calibrated XGBoost and LightGBM pipelines.",
+    title: "Preventive Health Screening",
+    desc: "Evaluates risk across Heart Disease, Diabetes, Hypertension, Obesity, Stroke, and Kidney health from your vitals and labs.",
     icon: Activity,
   },
   {
-    title: "TreeSHAP Explainability",
-    desc: "Breaks down each risk estimate into top contributing biomarkers so every assessment score remains transparent and inspectable.",
+    title: "Clear Risk Drivers",
+    desc: "Highlights the key health and lifestyle markers contributing most to each result so you know where to focus.",
     icon: BarChart3,
   },
   {
-    title: "Wellness & Wearable Sync",
-    desc: "Tracks Sleep, Physical Activity, Nutrition, Stress, and Fastrack / Google Fit telemetry via Android Health Connect.",
+    title: "Daily Wellness & Watch Sync",
+    desc: "Track sleep, workouts, nutrition, and stress check-ins alongside smartwatch data from Android Health Connect.",
     icon: Watch,
   },
 ]
@@ -45,7 +45,7 @@ export default function HomePage() {
             </span>
             <span className="text-base font-bold tracking-tight text-slate-900">LifeOS</span>
             <span className="hidden rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600 sm:inline-block">
-              Preventive Health Intelligence
+              Personal Health Platform
             </span>
           </div>
           <div className="flex items-center gap-2.5">
@@ -64,13 +64,13 @@ export default function HomePage() {
           <div className="max-w-3xl space-y-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-              Non-Diagnostic Clinical Decision Support
+              Preventive Health &amp; Wellness Companion
             </div>
             <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl">
-              Structured multi-disease screening and lifestyle telemetry in one workspace.
+              Understand your health risks and daily habits in one place.
             </h1>
             <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-              LifeOS combines clinical biomarker assessments, equal-weighted multi-disease Risk Fusion, TreeSHAP feature attribution, and longitudinal wellness tracking.
+              Track cardiovascular, metabolic, and lifestyle health indicators with clear insights, personalized recommendations, and smartwatch syncing.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link href="/login">
