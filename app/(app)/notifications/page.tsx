@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { Bell, Check } from "lucide-react"
 import { notificationsApi } from "@/lib/api"
 import { SiteShell } from "@/components/layout/site-shell"
 import { Card, CardDescription, CardTitle } from "@/components/ui/card"
@@ -110,7 +111,8 @@ export default function NotificationsPage() {
           <div className="flex items-center gap-3">
             {unreadCount > 0 && (
               <Button variant="secondary" onClick={handleMarkAllRead} className="text-xs">
-                ✓ Mark All Read
+                <Check className="h-3.5 w-3.5" />
+                Mark All Read
               </Button>
             )}
             <div className="flex items-center rounded-xl bg-slate-100 p-1 text-xs font-semibold">
@@ -134,7 +136,9 @@ export default function NotificationsPage() {
           <Card className="p-8 text-center text-slate-500 text-sm animate-pulse">Loading health notifications...</Card>
         ) : notifications.length === 0 ? (
           <Card className="p-12 text-center space-y-3">
-            <div className="text-4xl">🔔</div>
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500">
+              <Bell className="h-6 w-6" />
+            </div>
             <CardTitle className="text-lg">No Notifications</CardTitle>
             <CardDescription className="max-w-md mx-auto text-xs">
               {unreadOnly ? "You have read all your health notifications." : "No health notifications have been generated yet. Complete an assessment to generate risk insights."}

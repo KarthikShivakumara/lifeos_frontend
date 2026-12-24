@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { AlertOctagon, CheckCircle2, ChevronLeft, Lock, Shield, Sliders, XCircle } from "lucide-react"
+import { SiteShell } from "@/components/layout/site-shell"
 
 export default function ModelPerformanceReportPage() {
   const clinicalModels = [
@@ -122,7 +123,8 @@ export default function ModelPerformanceReportPage() {
   ]
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <SiteShell>
+      <div className="space-y-6">
       {/* Navigation Header */}
       <div className="flex items-center gap-4">
         <Link
@@ -279,6 +281,7 @@ export default function ModelPerformanceReportPage() {
           </p>
         </div>
       </div>
-    </div>
+      </div>
+    </SiteShell>
   )
 }

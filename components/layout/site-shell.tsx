@@ -13,6 +13,7 @@ import {
   LogOut,
   Menu,
   Moon,
+  Plus,
   Radar,
   Settings,
   ShieldCheck,
@@ -34,19 +35,22 @@ interface NavGroup {
 
 const navGroups: NavGroup[] = [
   {
-    group: "OVERVIEW",
-    items: [{ href: "/dashboard", label: "Dashboard", icon: LayoutDashboard }],
-  },
-  {
-    group: "HEALTH",
+    group: "Overview",
     items: [
-      { href: "/assessments/new", label: "Assessment", icon: Stethoscope },
-      { href: "/history", label: "History & Trends", icon: History },
-      { href: "/notifications", label: "Notifications", icon: Bell },
+      { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+      { href: "/assessments/new", label: "New Assessment", icon: Stethoscope },
     ],
   },
   {
-    group: "WELLNESS",
+    group: "Clinical Records",
+    items: [
+      { href: "/history", label: "History & Trends", icon: History },
+      { href: "/reports", label: "Reports & Audits", icon: FileText },
+      { href: "/notifications", label: "Alerts", icon: Bell },
+    ],
+  },
+  {
+    group: "Wellness Labs",
     items: [
       { href: "/nutrition", label: "Nutrition", icon: Utensils },
       { href: "/activity", label: "Activity", icon: Activity },
@@ -54,22 +58,34 @@ const navGroups: NavGroup[] = [
       { href: "/stress", label: "Stress", icon: Brain },
     ],
   },
-
   {
-    group: "INSIGHTS",
+    group: "Devices & System",
     items: [
-      { href: "/reports", label: "Reports & Demo", icon: FileText },
-      { href: "/sensors", label: "Sensors", icon: Radar },
-    ],
-  },
-  {
-    group: "SYSTEM",
-    items: [
+      { href: "/sensors", label: "Smartwatch & IoT", icon: Radar },
       { href: "/settings", label: "Settings", icon: Settings },
       { href: "/admin", label: "Admin", icon: ShieldCheck },
     ],
   },
 ]
+
+const PAGE_TITLES: Record<string, string> = {
+  "/dashboard": "Clinical Dashboard",
+  "/assessments/new": "Health Risk Assessment",
+  "/history": "Assessment History",
+  "/notifications": "Alerts & Reminders",
+  "/nutrition": "Nutrition Intelligence",
+  "/activity": "Physical Activity & Calorie Lab",
+  "/sleep": "Sleep Architecture",
+  "/stress": "Stress Wellness Intelligence",
+  "/reports": "Reports & Audits",
+  "/reports/demo-lab": "7-Day Simulation Lab",
+  "/reports/models": "Model Performance Audits",
+  "/reports/datasets": "Dataset Specifications",
+  "/reports/system": "System Verification",
+  "/sensors": "Smartwatch & IoT Telemetry",
+  "/settings": "Settings",
+  "/admin": "System Administration",
+}
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
@@ -93,74 +109,68 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     window.location.href = "/login"
   }
 
+  const pageTitle =
+    PAGE_TITLES[pathname] ||
+    (pathname?.startsWith("/history/") ? "Snapshot Detail" : "LifeOS Platform")
+
+  const isNavItemActive = (href: string) =>
+    pathname === href || (href !== "/dashboard" && pathname?.startsWith(`${href}/`))
+
   return (
-    <div className="min-h-screen bg-slate-50/60 font-sans text-slate-900">
-      {/* Top Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      {/* Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 lg:hidden"
               aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
 
-            <Link href="/dashboard" className="flex items-center gap-2.5 font-bold tracking-tight text-slate-900">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white shadow-xs">
-                <Activity className="h-5 w-5" />
+            <Link href="/dashboard" className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white">
+                <Activity className="h-4 w-4" />
               </span>
-              <span className="text-xl">LifeOS</span>
-              <span className="hidden rounded-md bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700 sm:inline-block">
-                Clinical Intelligence
-              </span>
+              <span className="text-base font-bold tracking-tight text-slate-900">LifeOS</span>
             </Link>
+
+            <span className="hidden h-4 w-px bg-slate-200 sm:inline-block" />
+            <span className="hidden text-xs font-medium text-slate-500 sm:inline-block">{pageTitle}</span>
           </div>
 
-          <div className="flex items-center gap-3">
-            {/* Top Quick Links for Desktop */}
-            <nav className="hidden items-center gap-1.5 md:flex">
-              <Link
-                href="/dashboard"
-                className={cn(
-                  "rounded-xl px-3 py-1.5 text-xs font-semibold transition",
-                  pathname === "/dashboard" ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"
-                )}
-              >
-                Dashboard
-              </Link>
-              <Link
-                href="/assessments/new"
-                className={cn(
-                  "rounded-xl px-3 py-1.5 text-xs font-semibold transition",
-                  pathname === "/assessments/new" ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"
-                )}
-              >
-                Assessment
-              </Link>
-            </nav>
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/assessments/new"
+              className={cn(
+                "hidden sm:inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors",
+                pathname === "/assessments/new"
+                  ? "bg-slate-900 text-white"
+                  : "bg-brand-600 text-white hover:bg-brand-700"
+              )}
+            >
+              <Plus className="h-3.5 w-3.5" />
+              New Assessment
+            </Link>
 
-            <div className="h-5 w-[1px] bg-slate-200 hidden md:block" />
-
-            {/* Notification Bell */}
             <Link
               href="/notifications"
-              className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50"
+              className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900"
               title="Notifications"
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white shadow-xs">
+                <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">
                   {unreadCount > 9 ? "9+" : unreadCount}
                 </span>
               )}
             </Link>
 
-            {/* Logout Button */}
             <button
               onClick={handleLogout}
-              className="flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200"
+              className="flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-rose-600"
               title="Sign Out"
             >
               <LogOut className="h-3.5 w-3.5" />
@@ -170,48 +180,50 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      {/* Main Container */}
-      <div className="mx-auto grid max-w-[1440px] gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[240px_1fr] lg:px-8">
+      {/* Workspace Grid */}
+      <div className="mx-auto grid max-w-[1440px] gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[236px_1fr] lg:px-8">
         {/* Desktop Sidebar */}
-        <aside className="hidden h-fit space-y-6 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs lg:block">
-          <div className="rounded-xl border border-slate-100 bg-slate-900 px-4 py-3.5 text-white shadow-xs">
-            <div className="text-[11px] font-medium tracking-wider text-slate-400 uppercase">System Status</div>
-            <div className="mt-0.5 text-sm font-semibold text-white">LifeOS Control Center</div>
-            <div className="mt-2 flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              6 Models Validated
+        <aside className="hidden h-fit sticky top-22 space-y-5 rounded-2xl border border-slate-200 bg-white p-3.5 lg:block">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Screening Engine</span>
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
             </div>
+            <div className="mt-1 text-xs font-semibold text-slate-900">6 Models Operational</div>
+            <div className="text-[11px] text-slate-500">Heart · DM · HTN · Obesity · Stroke · CKD</div>
           </div>
 
-          <nav className="space-y-5">
+          <nav className="space-y-4">
             {navGroups.map((group) => (
-              <div key={group.group} className="space-y-1">
-                <div className="px-3 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+              <div key={group.group} className="space-y-0.5">
+                <div className="px-2.5 pb-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
                   {group.group}
                 </div>
                 {group.items.map((item) => {
                   const Icon = item.icon
-                  const active = pathname === item.href
+                  const active = isNavItemActive(item.href)
                   return (
                     <Link
                       key={item.href}
                       href={item.href as any}
                       className={cn(
-                        "flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition relative",
+                        "flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors",
                         active
-                          ? "bg-brand-50 text-brand-700 font-bold"
-                          : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                          ? "bg-slate-900 text-white"
+                          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                       )}
                     >
                       <div className="flex items-center gap-2.5">
-                        {active && (
-                          <span className="absolute left-0 h-4 w-1 rounded-r-full bg-brand-600" />
-                        )}
-                        <Icon className={cn("h-4 w-4", active ? "text-brand-600" : "text-slate-400")} />
+                        <Icon className={cn("h-4 w-4", active ? "text-white" : "text-slate-400")} />
                         <span>{item.label}</span>
                       </div>
                       {item.href === "/notifications" && unreadCount > 0 && (
-                        <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
+                        <span
+                          className={cn(
+                            "flex h-4 min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-bold",
+                            active ? "bg-white text-slate-900" : "bg-rose-600 text-white"
+                          )}
+                        >
                           {unreadCount}
                         </span>
                       )}
@@ -222,45 +234,47 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
 
-          <div className="border-t border-slate-100 pt-3 text-center">
+          <div className="border-t border-slate-100 pt-3 px-1">
             <p className="text-[10px] leading-relaxed text-slate-400">
-              Model-generated screening indicators. Not a medical diagnosis.
+              Decision-support screening indicators only. Not a clinical diagnosis.
             </p>
           </div>
         </aside>
 
-        {/* Mobile Sidebar Drawer Overlay */}
+        {/* Mobile Drawer */}
         {mobileMenuOpen && (
           <div className="fixed inset-0 z-40 lg:hidden">
-            <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs" onClick={() => setMobileMenuOpen(false)} />
-            <div className="fixed inset-y-0 left-0 z-50 w-72 bg-white p-5 shadow-2xl space-y-6 overflow-y-auto">
+            <div className="fixed inset-0 bg-slate-900/35" onClick={() => setMobileMenuOpen(false)} />
+            <div className="fixed inset-y-0 left-0 z-50 w-72 bg-white p-5 shadow-xl space-y-5 overflow-y-auto border-r border-slate-200">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <Link href="/dashboard" className="flex items-center gap-2 font-bold text-slate-900" onClick={() => setMobileMenuOpen(false)}>
-                  <Activity className="h-5 w-5 text-brand-600" />
-                  <span>LifeOS Platform</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 text-white">
+                    <Activity className="h-4 w-4" />
+                  </span>
+                  <span className="text-base">LifeOS</span>
                 </Link>
-                <button onClick={() => setMobileMenuOpen(false)} className="rounded-lg p-1 text-slate-400 hover:bg-slate-100">
-                  <X className="h-5 w-5" />
+                <button onClick={() => setMobileMenuOpen(false)} className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100">
+                  <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <nav className="space-y-5">
+              <nav className="space-y-4">
                 {navGroups.map((group) => (
-                  <div key={group.group} className="space-y-1">
-                    <div className="px-3 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+                  <div key={group.group} className="space-y-0.5">
+                    <div className="px-2.5 pb-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
                       {group.group}
                     </div>
                     {group.items.map((item) => {
                       const Icon = item.icon
-                      const active = pathname === item.href
+                      const active = isNavItemActive(item.href)
                       return (
                         <Link
                           key={item.href}
                           href={item.href as any}
                           onClick={() => setMobileMenuOpen(false)}
                           className={cn(
-                            "flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition",
-                            active ? "bg-brand-600 text-white font-semibold" : "text-slate-700 hover:bg-slate-100"
+                            "flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                            active ? "bg-slate-900 text-white" : "text-slate-700 hover:bg-slate-100"
                           )}
                         >
                           <div className="flex items-center gap-3">
@@ -277,7 +291,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
 
-        {/* Main Content Area */}
+        {/* Main Content */}
         <main className="min-w-0 flex-1">{children}</main>
       </div>
     </div>

@@ -265,20 +265,20 @@ export default function DashboardPage() {
 
         {/* Clean Onboarding State for New Account */}
         {!fusionResult && !heartPred && !loading && (
-          <div className="rounded-2xl border-2 border-dashed border-brand-300 bg-gradient-to-br from-brand-50/70 via-white to-slate-50 p-8 sm:p-12 text-center space-y-4 shadow-xs">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-md ring-4 ring-brand-100">
-              <Stethoscope className="h-7 w-7" />
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 sm:p-10 text-center space-y-4 shadow-xs">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600 text-white shadow-xs">
+              <Stethoscope className="h-6 w-6" />
             </div>
             <div className="max-w-md mx-auto space-y-1.5">
-              <h2 className="text-xl font-bold text-slate-900">Welcome to LifeOS Health Screening</h2>
+              <h2 className="text-lg font-bold text-slate-900">Welcome to LifeOS Health Screening</h2>
               <p className="text-xs text-slate-500 leading-relaxed">
                 No health assessment completed yet. Complete your first clinical health assessment to generate your personalized multi-disease risk screening, TreeSHAP explainability attributions, and lifestyle recommendations.
               </p>
             </div>
-            <div className="pt-2">
+            <div className="pt-1">
               <button
                 onClick={() => router.push("/assessments/new")}
-                className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-brand-700 transition"
+                className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-brand-700 transition"
               >
                 <Stethoscope className="h-4 w-4" />
                 Complete Your First Assessment
@@ -673,7 +673,7 @@ export default function DashboardPage() {
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-4">
                 <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Overall Composite Risk</div>
-                <div className="text-3xl font-extrabold tracking-tight text-slate-900 mt-1">
+                <div className="text-3xl font-extrabold tracking-tight text-slate-900 mt-1 tabular-nums">
                   {fusionResult.overall_risk_percentage.toFixed(1)}%
                 </div>
                 <div className="text-[11px] text-slate-400 mt-1">Weighted Multi-System Screening Index</div>
@@ -684,14 +684,14 @@ export default function DashboardPage() {
                 <div className="text-2xl font-bold tracking-tight text-rose-600 mt-1">
                   {fusionResult.top_priority_display_name}
                 </div>
-                <div className="text-[11px] text-slate-400 mt-1">
+                <div className="text-[11px] text-slate-400 mt-1 tabular-nums">
                   Individual Score: {(fusionResult.top_priority_score * 100).toFixed(1)}%
                 </div>
               </div>
 
               <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-4">
                 <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Evaluated Disease Models</div>
-                <div className="text-3xl font-extrabold tracking-tight text-slate-900 mt-1 font-mono">
+                <div className="text-3xl font-extrabold tracking-tight text-slate-900 mt-1 tabular-nums">
                   {fusionResult.evaluated_models_ratio || `${fusionResult.available_diseases_count} / 6`}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-1">Heart, Diabetes, HTN, Obesity, Stroke, CKD</div>
