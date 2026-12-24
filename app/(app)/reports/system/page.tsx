@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { CheckCircle2, ChevronLeft, Lock, Shield, Terminal } from "lucide-react"
+import { SiteShell } from "@/components/layout/site-shell"
 
 export default function SystemAuditReportPage() {
   const auditItems = [
@@ -22,7 +23,8 @@ export default function SystemAuditReportPage() {
   ]
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+    <SiteShell>
+      <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center gap-4">
         <Link
@@ -67,6 +69,7 @@ export default function SystemAuditReportPage() {
           ))}
         </div>
       </div>
-    </div>
+      </div>
+    </SiteShell>
   )
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
+import { ClipboardList } from "lucide-react"
 import { historyApi } from "@/lib/api"
 import { SiteShell } from "@/components/layout/site-shell"
 import { Card, CardDescription, CardTitle } from "@/components/ui/card"
@@ -82,7 +83,9 @@ export default function HistoryPage() {
           <Card><p className="text-sm text-slate-500">Loading health assessment history...</p></Card>
         ) : snapshots.length === 0 ? (
           <Card className="p-12 text-center space-y-3">
-            <div className="text-4xl">📋</div>
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500">
+              <ClipboardList className="h-6 w-6" />
+            </div>
             <CardTitle>No Health Assessments Yet</CardTitle>
             <CardDescription>
               Complete your first universal health assessment to start tracking 6-disease risks, fusion scores, and longitudinal health trends.
@@ -147,8 +150,13 @@ export default function HistoryPage() {
 
                     <div className="rounded-xl bg-slate-50 p-3 border border-slate-100">
                       <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Disease Models</div>
-                      <div className="text-sm font-semibold text-slate-800 mt-0.5">
-                        {dis?.heart ? "❤️ " : ""}{dis?.diabetes ? "🩸 " : ""}{dis?.hypertension ? "🫀 " : ""}{dis?.obesity ? "⚖️ " : ""}{dis?.stroke ? "🧠 " : ""}{dis?.ckd ? "🫘 " : ""}
+                      <div className="flex flex-wrap gap-1 mt-1.5">
+                        {dis?.heart && <span className="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-700 border border-slate-200">Heart</span>}
+                        {dis?.diabetes && <span className="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-700 border border-slate-200">Diabetes</span>}
+                        {dis?.hypertension && <span className="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-700 border border-slate-200">HTN</span>}
+                        {dis?.obesity && <span className="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-700 border border-slate-200">Obesity</span>}
+                        {dis?.stroke && <span className="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-700 border border-slate-200">Stroke</span>}
+                        {dis?.ckd && <span className="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-700 border border-slate-200">CKD</span>}
                       </div>
                     </div>
 
